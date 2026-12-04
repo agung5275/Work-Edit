@@ -1,0 +1,38 @@
+{
+  "name": "work-edit-studio",
+  "version": "1.0.0",
+  "description": "Automated Remotion video editing studio",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "render": "remotion render"
+  },
+  "dependencies": {
+    "@remotion/animation-utils": "^4.0.548",
+    "@remotion/captions": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/effects": "^4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "@remotion/layout-utils": "^4.0.548",
+    "@remotion/light-leaks": "^4.0.548",
+    "@remotion/lottie": "^4.0.548",
+    "@remotion/media-utils": "4.0.548",
+    "@remotion/motion-blur": "^4.0.548",
+    "@remotion/noise": "^4.0.548",
+    "@remotion/paths": "^4.0.548",
+    "@remotion/rough-notation": "^4.0.548",
+    "@remotion/shapes": "^4.0.548",
+    "@remotion/transitions": "^4.0.548",
+    "lottie-web": "^5.13.0",
+    "lucide-react": "^1.85.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.2"
+  }
+}

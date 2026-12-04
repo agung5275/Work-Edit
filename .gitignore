@@ -1,0 +1,8 @@
+.venv/
+.remotion/
+studio/node_modules/
+studio/tmp/
+studio/out/
+output/
+*.zip
+__pycache__/
