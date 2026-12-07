@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:07,120
+Ada satu data ekonomi Amerika yang bisa bikin harga emas bergerak sangat kencang dalam hitungan detik, namanya NFP.
+
+2
+00:00:07,320 --> 00:00:15,680
+NFP, atau Non Farm Payrolls, adalah data yang menunjukkan perubahan jumlah tenaga kerja di Amerika Serikat di luar sektor pertanian.
+
+3
+00:00:15,860 --> 00:00:21,640
+Data ini biasanya dirilis setiap bulan dan menjadi salah satu indikator penting yang diperhatikan trader dan investor.
+
+4
+00:00:21,980 --> 00:00:26,440
+Kenapa? Karena data ini bisa memberikan gambaran tentang kondisi ekonomi Amerika,
+
+5
+00:00:26,440 --> 00:00:29,580
+Sekaligus memengaruhi ekspektasi suku bunga The Fed.
+
+6
+00:00:29,800 --> 00:00:31,360
+Cara membacanya cukup sederhana.
+
+7
+00:00:31,660 --> 00:00:37,960
+Kalau angka NFP lebih tinggi dari perkiraan, artinya kondisi tenaga kerja lebih kuat dari ekspektasi pasar.
+
+8
+00:00:38,220 --> 00:00:45,700
+Hal ini bisa meningkatkan ekspektasi suku bunga tetap tinggi, sehingga dolar AS berpotensi menguat dan emas mendapat tekanan.
+
+9
+00:00:45,900 --> 00:00:54,420
+Sebaliknya, kalau angkanya jauh lebih rendah dari perkiraan, ekspektasi penurunan suku bunga bisa meningkat dan emas berpotensi mendapatkan dorongan.
+
+10
+00:00:54,420 --> 00:01:01,340
+Tapi ingat, market nggak cuma melihat angka NFP, data pengangguran dan pertumbuhan upah juga bisa memengaruhi reaksinya.
+
+11
+00:01:01,600 --> 00:01:05,600
+Jadi, jangan asal buy atau sell hanya karena melihat angka NFP.
+
+12
+00:01:05,700 --> 00:01:10,520
+Follow akun ini kalau kamu mau lebih memahami berita ekonomi dan pengaruhnya terhadap market.

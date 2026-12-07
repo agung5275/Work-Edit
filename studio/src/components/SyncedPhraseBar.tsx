@@ -53,6 +53,26 @@ const GREEN_KEYWORDS = new Set([
   "canggih",
   "solusinya",
   "konsistensi",
+  "nfp",
+  "emas",
+  "menguat",
+  "dorongan",
+  "kuat",
+  "follow",
+  "memahami",
+  "kecerdasan",
+  "buatan",
+  "akurat",
+  "otomatis",
+  "adaptif",
+  "maksimal",
+  "percaya",
+  "buktikan",
+  "fomc",
+  "cpi",
+  "melandai",
+  "jeda",
+  "edukasi",
 ]);
 
 const RED_KEYWORDS = new Set([
@@ -74,6 +94,14 @@ const RED_KEYWORDS = new Set([
   "takut",
   "serakah",
   "kerugian",
+  "tekanan",
+  "pengangguran",
+  "jangan",
+  "sell",
+  "kontroversial",
+  "ketinggalan",
+  "panik",
+  "goyang",
 ]);
 
 function detectTone(raw: string): "normal" | "green" | "red" {
