@@ -1,0 +1,62 @@
+[
+  {
+    "text": "Follow",
+    "startMs": 0,
+    "endMs": 400,
+    "confidence": 0.759
+  },
+  {
+    "text": "Dupoin",
+    "startMs": 400,
+    "endMs": 780,
+    "confidence": 0.244
+  },
+  {
+    "text": "Jakarta",
+    "startMs": 780,
+    "endMs": 1240,
+    "confidence": 0.974
+  },
+  {
+    "text": "2",
+    "startMs": 1240,
+    "endMs": 1660,
+    "confidence": 0.95
+  },
+  {
+    "text": "sekarang,",
+    "startMs": 1660,
+    "endMs": 2160,
+    "confidence": 0.964
+  },
+  {
+    "text": "biar",
+    "startMs": 2460,
+    "endMs": 2720,
+    "confidence": 0.998
+  },
+  {
+    "text": "selalu",
+    "startMs": 2720,
+    "endMs": 3300,
+    "confidence": 0.998
+  },
+  {
+    "text": "update",
+    "startMs": 3300,
+    "endMs": 3540,
+    "confidence": 0.926
+  },
+  {
+    "text": "level",
+    "startMs": 3540,
+    "endMs": 3780,
+    "confidence": 0.969
+  },
+  {
+    "text": "pentingnya.",
+    "startMs": 3780,
+    "endMs": 4320,
+    "confidence": 0.976
+  }
+]

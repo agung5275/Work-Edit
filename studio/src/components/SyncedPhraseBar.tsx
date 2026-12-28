@@ -73,6 +73,15 @@ const GREEN_KEYWORDS = new Set([
   "melandai",
   "jeda",
   "edukasi",
+  "harian",
+  "edukator",
+  "teruji",
+  "terarah",
+  "dolar",
+  "adaptif",
+  "eksekusi",
+  "detik",
+  "24",
 ]);
 
 const RED_KEYWORDS = new Set([
@@ -102,6 +111,29 @@ const RED_KEYWORDS = new Set([
   "ketinggalan",
   "panik",
   "goyang",
+  "ludes",
+  "donasi",
+  "hancur",
+  "sendirian",
+  "nebak",
+  "nyekek",
+  "mustahil",
+  "buang",
+  "mc.",
+  "mc",
+  "jebol",
+  "merah",
+  "nyangkut",
+  "anjlok",
+  "begadang",
+  "kaku",
+  "salah",
+  "sapu",
+  "kesapu",
+  "whipsaw",
+  "dibanting",
+  "nyesek",
+  "liar",
 ]);
 
 function detectTone(raw: string): "normal" | "green" | "red" {
@@ -135,22 +167,40 @@ export const SyncedPhraseBar: React.FC<{
   const phrases = useMemo(() => {
     const groups: WhisperWord[][] = [];
     let current: WhisperWord[] = [];
+    let currentChars = 0;
+    const hardWordCap = Math.min(5, Math.max(2, maxWordsPerPhrase));
 
     for (let i = 0; i < words.length; i++) {
       const w = words[i];
-      current.push(w);
       const trimmed = w.text.trim();
+      const nextChars = currentChars + (current.length > 0 ? 1 : 0) + trimmed.length;
+
+      // Never exceed 1 line: if adding a 5th word (or even 4th) pushes char budget past 24, break early at <= 4 words
+      if (
+        current.length > 0 &&
+        (current.length >= hardWordCap || (current.length >= 3 && nextChars > 24))
+      ) {
+        groups.push(current);
+        current = [];
+        currentChars = 0;
+      }
+
+      current.push(w);
+      currentChars += (current.length > 1 ? 1 : 0) + trimmed.length;
+
       const endsSentence = /[.?!,]$/.test(trimmed);
       const nextGap =
         i + 1 < words.length ? words[i + 1].startMs - w.endMs : 9999;
 
       if (
-        current.length >= maxWordsPerPhrase ||
+        current.length >= hardWordCap ||
+        (current.length >= 4 && currentChars >= 21) ||
         endsSentence ||
         nextGap > 240
       ) {
         groups.push(current);
         current = [];
+        currentChars = 0;
       }
     }
     if (current.length > 0) groups.push(current);
@@ -181,14 +231,26 @@ export const SyncedPhraseBar: React.FC<{
       ? AUTO_ROTATION[Math.floor(activeIndex / 3) % AUTO_ROTATION.length]
       : variant;
 
+  const enterDur = Math.max(6, Math.round((8 / 30) * fps));
   const enter =
     activeIndex === 0
       ? 1
-      : interpolate(frame - groupStartFrame, [0, 8], [0, 1], {
+      : interpolate(frame - groupStartFrame, [0, enterDur], [0, 1], {
           easing: Easing.bezier(...STYLE_THEME.easings.expoOut),
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
         });
+
+  const activeCharCount = activeGroup.reduce((acc, w) => acc + w.text.trim().length, 0) + Math.max(0, activeGroup.length - 1);
+  // Fit single line cleanly: auto-scale down when a 4-5 word phrase has long words
+  const effectiveFontSize =
+    activeCharCount > 31
+      ? Math.round(fontSize * 0.74)
+      : activeCharCount > 27
+        ? Math.round(fontSize * 0.80)
+        : activeCharCount > 23
+          ? Math.round(fontSize * 0.88)
+          : fontSize;
 
   return (
     <div
@@ -205,10 +267,11 @@ export const SyncedPhraseBar: React.FC<{
       <div
         style={{
           display: "flex",
-          flexWrap: "wrap",
+          flexWrap: "nowrap",
+          whiteSpace: "nowrap",
           justifyContent: "center",
           alignItems: "baseline",
-          gap: "8px 16px",
+          gap: "0 14px",
           transform: `translateY(${(1 - enter) * 10}px)`,
           opacity: enter,
           filter:
@@ -266,7 +329,7 @@ export const SyncedPhraseBar: React.FC<{
               key={`${w.startMs}-${idx}`}
               style={{
                 position: "relative",
-                fontSize,
+                fontSize: effectiveFontSize,
                 fontWeight: weight,
                 color,
                 lineHeight: 1.24,

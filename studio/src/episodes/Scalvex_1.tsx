@@ -1,5 +1,5 @@
 import React from "react";
-import { Audio, staticFile } from "remotion";
+import { Audio, interpolate, staticFile, useCurrentFrame } from "remotion";
 import {
   TransitionSeries,
   TransitionPresentation,
@@ -9,9 +9,10 @@ import {
 import { slide } from "@remotion/transitions/slide";
 import { wipe } from "@remotion/transitions/wipe";
 import { flip } from "@remotion/transitions/flip";
+import { fade } from "@remotion/transitions/fade";
 import { clockWipe } from "@remotion/transitions/clock-wipe";
 import { MintCanvas } from "../components/MintCanvas";
-import { BottomTimelineBar } from "../components/MotionPrimitives";
+import { ScalvexFullBleedOutro, ScalvexWatermark } from "../components/ScalvexBrandLayer";
 import { SyncedPhraseBar, WhisperWord } from "../components/SyncedPhraseBar";
 import { SfxCascade, SfxCue } from "../components/SfxRig";
 import {
@@ -29,19 +30,7 @@ import rawCaptions from "./Scalvex_1_captions.json";
 
 const captions = rawCaptions as WhisperWord[];
 
-export const SCALVEX_1_TOTAL_FRAMES = 1770; // 59.0s @ 30fps
-
-const CHAPTERS = [
-  { startFrame: 0, label: "Jangan Ketinggalan" },
-  { startFrame: 181, label: "AI Gold • Rp 0" },
-  { startFrame: 439, label: "Dipercaya Global" },
-  { startFrame: 592, label: "Level 3 Detik" },
-  { startFrame: 789, label: "Naik & Turun" },
-  { startFrame: 957, label: "Analisa Real-Time" },
-  { startFrame: 1091, label: "3 Fitur Otomatis" },
-  { startFrame: 1300, label: "Anti-Panik 24 Jam" },
-  { startFrame: 1476, label: "Buktikan 5 Hari" },
-];
+export const SCALVEX_1_TOTAL_FRAMES = 1804; // 60.13s @ 30fps (59.0s + full-bleed fade outro)
 
 function makeTransition(kind: "slideR" | "wipeBL" | "flip" | "clock" | "slideB") {
   if (kind === "slideR") {
@@ -75,6 +64,11 @@ function makeTransition(kind: "slideR" | "wipeBL" | "flip" | "clock" | "slideB")
 }
 
 export const Scalvex_1: React.FC = () => {
+  const frame = useCurrentFrame();
+  const chromeOpacity = interpolate(frame, [1738, 1754], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
   const t1 = makeTransition("flip");
   const t2 = makeTransition("wipeBL");
   const t3 = makeTransition("slideB");
@@ -83,6 +77,10 @@ export const Scalvex_1: React.FC = () => {
   const t6 = makeTransition("flip");
   const t7 = makeTransition("wipeBL");
   const t8 = makeTransition("slideB");
+  const tFadeOutro = {
+    presentation: fade() as unknown as TransitionPresentation<Record<string, unknown>>,
+    timing: linearTiming({ durationInFrames: 16 }),
+  };
 
   return (
     <MintCanvas>
@@ -201,16 +199,21 @@ export const Scalvex_1: React.FC = () => {
         <TransitionSeries.Sequence durationInFrames={294}>
           <Beat9Proof5Days sceneStartMs={49200} durationInFrames={294} />
         </TransitionSeries.Sequence>
+        <TransitionSeries.Transition
+          presentation={tFadeOutro.presentation}
+          timing={tFadeOutro.timing}
+        />
+        <TransitionSeries.Sequence durationInFrames={50}>
+          <ScalvexFullBleedOutro />
+        </TransitionSeries.Sequence>
       </TransitionSeries>
 
-      {/* Consistent Clean Interactive Captions */}
-      <SyncedPhraseBar words={captions} variant="auto" />
+      <ScalvexWatermark opacity={chromeOpacity} />
 
-      {/* Consistent Bottom Timeline Bar BELOW Visual Stage */}
-      <BottomTimelineBar
-        chapters={CHAPTERS}
-        totalFrames={SCALVEX_1_TOTAL_FRAMES}
-      />
+      {/* Consistent Clean Interactive Captions */}
+      <div style={{ opacity: chromeOpacity }}>
+        <SyncedPhraseBar words={captions} variant="auto" />
+      </div>
     </MintCanvas>
   );
 };

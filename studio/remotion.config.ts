@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import { Config } from "@remotion/cli/config";
 
-Config.setVideoImageFormat("jpeg");
+Config.setVideoImageFormat("png");
 Config.setOverwriteOutput(true);
 Config.setAudioCodec("aac");
 

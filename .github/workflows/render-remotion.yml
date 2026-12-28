@@ -1,0 +1,52 @@
+name: Render Remotion Batch
+
+on:
+  workflow_dispatch:
+    inputs:
+      episodes:
+        description: "JSON array of Composition IDs to render in parallel"
+        required: true
+        default: '["Dupoin24","Dupoin25","Dupoin26","Dupoin27","Dupoin28","Dupoin29","Dupoin30"]'
+  push:
+    branches:
+      - "render/**"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        episode: ["Dupoin24", "Dupoin25", "Dupoin26", "Dupoin27", "Dupoin28", "Dupoin29", "Dupoin30"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: studio/package-lock.json
+
+      - name: Install studio dependencies
+        working-directory: studio
+        run: npm ci --no-audit --no-fund
+
+      - name: Ensure Remotion headless browser
+        working-directory: studio
+        run: npx remotion browser ensure
+
+      - name: Render ${{ matrix.episode }}
+        working-directory: studio
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts "${{ matrix.episode }}" "out/${{ matrix.episode }}.mp4"
+
+      - name: Upload ${{ matrix.episode }}.mp4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: "${{ matrix.episode }}-mp4"
+          path: "studio/out/${{ matrix.episode }}.mp4"
+          retention-days: 3

@@ -7,15 +7,11 @@ import {
   useVideoConfig,
 } from "remotion";
 import {
-  linearTiming,
   springTiming,
   TransitionPresentation,
+  TransitionPresentationComponentProps,
 } from "@remotion/transitions";
-import { fade } from "@remotion/transitions/fade";
-import { slide } from "@remotion/transitions/slide";
-import { wipe } from "@remotion/transitions/wipe";
-import { flip } from "@remotion/transitions/flip";
-import { clockWipe } from "@remotion/transitions/clock-wipe";
+import { noise2D } from "@remotion/noise";
 import { EasingName, STYLE_THEME } from "../theme";
 
 export type EnterDirection = "up" | "down" | "left" | "right" | "zoom";
@@ -46,12 +42,15 @@ export const SceneMotionWrapper: React.FC<{
   enterDirection = "up",
 }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const safeFps = Math.max(1, fps);
+  const tSec = frame / safeFps;
 
-  // Unhurried breathing tempo (0.4s - 0.6s entrance)
+  // Unhurried breathing tempo (fps-aware ~0.4s - 0.6s entrance)
   const enterDur = immediateStart
     ? 1
-    : Math.min(18, Math.max(12, Math.floor(durationInFrames * 0.24)));
-  const exitStart = Math.max(enterDur + 6, durationInFrames - 9);
+    : Math.min(Math.round((18 / 30) * safeFps), Math.max(Math.round((12 / 30) * safeFps), Math.floor(durationInFrames * 0.24)));
+  const exitStart = Math.max(enterDur + 6, durationInFrames - Math.round((9 / 30) * safeFps));
 
   const enterProgress = immediateStart
     ? 1
@@ -72,8 +71,8 @@ export const SceneMotionWrapper: React.FC<{
     },
   );
 
-  const idleFloatY = Math.sin(frame / 21) * floatAmplitude;
-  const idleTiltY = Math.cos(frame / 30) * 1.1;
+  const idleFloatY = noise2D("scene-float-y", tSec * 0.55, 0) * floatAmplitude * 1.3;
+  const idleTiltY = noise2D("scene-tilt-y", 0, tSec * 0.42) * 1.4;
 
   const enterOffsetX =
     enterDirection === "left"
@@ -128,36 +127,47 @@ export const VoSyncedReveal: React.FC<{
   direction?: "up" | "down" | "left" | "right" | "scale";
   distance?: number;
   blur?: number;
+  /** Gentle continuous micro-float so revealed cards never look frozen mid-scene. */
+  floatAmp?: number;
+  /** Optional VO timestamp (ms) after which this card recedes smoothly to spotlight the next beat. */
+  focusEndMs?: number;
   style?: React.CSSProperties;
 }> = ({
   children,
   triggerMs,
   sceneStartMs = 0,
   durationFrames = 14,
-  curve = "expoOut",
+  curve,
   direction = "up",
-  distance = 26,
+  distance = 36,
   blur = 5,
+  floatAmp = 2.8,
+  focusEndMs,
   style,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const safeFps = Math.max(1, fps);
+  const tSec = frame / safeFps;
 
   const triggerFrame = Math.max(
     0,
-    Math.round(((triggerMs - sceneStartMs) / 1000) * fps),
+    Math.round(((triggerMs - sceneStartMs) / 1000) * safeFps),
   );
+  const scaledDur = Math.max(6, Math.round((durationFrames / 30) * safeFps));
 
-  const p = interpolate(
-    frame,
-    [triggerFrame, triggerFrame + durationFrames],
-    [0, 1],
-    {
-      easing: getEasingFn(curve),
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-    },
-  );
+  // Default to physical spring momentum with natural overshoot unless an explicit bezier curve is requested.
+  const p = curve
+    ? interpolate(frame, [triggerFrame, triggerFrame + scaledDur], [0, 1], {
+        easing: getEasingFn(curve),
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      })
+    : spring({
+        frame: Math.max(0, frame - triggerFrame),
+        fps: safeFps,
+        config: STYLE_THEME.springs.snappy,
+      });
 
   const tx =
     direction === "left"
@@ -171,14 +181,31 @@ export const VoSyncedReveal: React.FC<{
       : direction === "down"
         ? (1 - p) * -distance
         : 0;
-  const s = direction === "scale" ? 0.82 + 0.18 * p : 0.94 + 0.06 * p;
-  const b = (1 - p) * blur;
+
+  // Living micro-float after entrance settles
+  const liveY = p > 0.7 ? noise2D(`vo-live-${triggerMs}`, tSec * 0.65, 1.7) * floatAmp * p : 0;
+
+  // Optional editorial spotlight dimming after beat completes
+  let dimP = 0;
+  if (typeof focusEndMs === "number") {
+    const dimStartFrame = Math.round(((focusEndMs - sceneStartMs) / 1000) * safeFps);
+    dimP = interpolate(frame, [dimStartFrame, dimStartFrame + Math.round(0.35 * safeFps)], [0, 1], {
+      easing: getEasingFn("appleFluid"),
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+  }
+
+  const baseScale = direction === "scale" ? 0.8 + 0.2 * p : 0.88 + 0.12 * p;
+  const s = baseScale * (1 - dimP * 0.025);
+  const b = Math.max(0, 1 - p) * blur;
+  const opacity = Math.max(0, Math.min(1, p * 1.45)) * (1 - dimP * 0.28);
 
   return (
     <div
       style={{
-        transform: `translate3d(${tx}px, ${ty}px, 0) scale(${s})`,
-        opacity: Math.min(1, p * 1.25),
+        transform: `translate3d(${tx}px, ${ty + liveY}px, 0) scale(${s})`,
+        opacity,
         filter: b > 0.25 ? `blur(${b.toFixed(1)}px)` : "none",
         ...style,
       }}
@@ -196,16 +223,18 @@ export const StaggerItem: React.FC<{
 }> = ({ children, delay = 0, offsetY = 18, curve }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const safeFps = Math.max(1, fps);
+  const scaledDur = Math.max(8, Math.round((14 / 30) * safeFps));
 
   const p = curve
-    ? interpolate(frame, [delay, delay + 14], [0, 1], {
+    ? interpolate(frame, [delay, delay + scaledDur], [0, 1], {
         easing: getEasingFn(curve),
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
       })
     : spring({
         frame: Math.max(0, frame - delay),
-        fps,
+        fps: safeFps,
         config: STYLE_THEME.springs.snappy,
       });
 
@@ -229,6 +258,8 @@ export const FrostedCard: React.FC<{
   width?: number | string;
   padding?: string;
   borderRadius?: number;
+  /** Animated diagonal specular glass sheen sweep across card surface. */
+  sheenLoop?: boolean;
   style?: React.CSSProperties;
 }> = ({
   children,
@@ -237,8 +268,19 @@ export const FrostedCard: React.FC<{
   width = 840,
   padding = "34px 40px",
   borderRadius = 32,
+  sheenLoop = true,
   style,
 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const tSec = frame / Math.max(1, fps);
+  // Eased repeating 3.4s optical specular reflection sweep across glass pane (non-linear)
+  const sweepRaw = Math.min(1, (tSec % 3.4) / 1.15);
+  const sweepEase =
+    (tSec % 3.4) <= 1.15
+      ? Easing.bezier(...STYLE_THEME.easings.appleFluid)(sweepRaw)
+      : 1;
+  const sheenOffsetPct = (tSec % 3.4) <= 1.15 ? -120 + sweepEase * 280 : 200;
   const bg =
     variant === "dark"
       ? STYLE_THEME.colors.cardDarkBg
@@ -295,6 +337,8 @@ export const FrostedCard: React.FC<{
         padding,
         position: "relative",
         overflow: "hidden",
+        display: "flex",
+        flexDirection: "column",
         color: variant === "dark" ? "#F8FAFC" : STYLE_THEME.colors.primaryText,
         ...style,
       }}
@@ -323,6 +367,24 @@ export const FrostedCard: React.FC<{
           pointerEvents: "none",
         }}
       />
+      {/* Moving diagonal optical light sheen across glass */}
+      {sheenLoop && (
+        <div
+          style={{
+            position: "absolute",
+            top: "-25%",
+            bottom: "-25%",
+            left: `${sheenOffsetPct}%`,
+            width: "42%",
+            transform: "skewX(-22deg)",
+            background:
+              variant === "dark"
+                ? "linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0) 100%)"
+                : "linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.48) 50%, rgba(255,255,255,0) 100%)",
+            pointerEvents: "none",
+          }}
+        />
+      )}
       {/* Crisp inner edge ring for glass thickness */}
       <div
         style={{
@@ -336,7 +398,21 @@ export const FrostedCard: React.FC<{
           pointerEvents: "none",
         }}
       />
-      <div style={{ position: "relative", zIndex: 1 }}>{children}</div>
+      <div
+        style={{
+          position: "relative",
+          zIndex: 1,
+          flex: 1,
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: style?.justifyContent,
+          alignItems: style?.alignItems,
+        }}
+      >
+        {children}
+      </div>
     </div>
   );
 };
@@ -601,53 +677,190 @@ export const DynamicIslandPill: React.FC<{
 };
 
 /**
- * Creative `<TransitionSeries>` preset selector so consecutive scene transitions never feel identical.
+ * After-Effects-style non-PPT custom Remotion transitions:
+ * 1. zoomDive: Camera scale-through + depth blur dive
+ * 2. whipPan: Fast directional camera whip with optical blur
+ * 3. irisMorph: Radial liquid mask reveal + subtle scale settle
+ * 4. rackFocus: Shallow-DOF rack-focus dissolve
+ */
+export function zoomDive(): TransitionPresentation<Record<string, unknown>> {
+  const Component: React.FC<TransitionPresentationComponentProps<Record<string, unknown>>> = ({
+    children,
+    presentationProgress,
+    presentationDirection,
+  }) => {
+    const p = interpolate(presentationProgress, [0, 1], [0, 1], {
+      easing: Easing.bezier(0.22, 1, 0.36, 1),
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+    const isEntering = presentationDirection === "entering";
+    const scale = isEntering ? 0.68 + 0.32 * p : 1 + 0.55 * p;
+    const opacity = isEntering ? Math.min(1, p * 1.35) : Math.max(0, 1 - p * 1.25);
+    const blur = isEntering ? (1 - p) * 14 : p * 16;
+    const rot = isEntering ? (1 - p) * 2.2 : -p * 2.4;
+
+    return (
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          transform: `scale(${scale}) rotate(${rot}deg)`,
+          opacity,
+          filter: blur > 0.4 ? `blur(${blur.toFixed(1)}px)` : "none",
+          transformOrigin: "50% 50%",
+        }}
+      >
+        {children}
+      </div>
+    );
+  };
+  return { component: Component, props: {} };
+}
+
+export function whipPan(
+  axis: "x" | "y" = "x",
+  dir: 1 | -1 = 1,
+): TransitionPresentation<Record<string, unknown>> {
+  const Component: React.FC<TransitionPresentationComponentProps<Record<string, unknown>>> = ({
+    children,
+    presentationProgress,
+    presentationDirection,
+  }) => {
+    const p = interpolate(presentationProgress, [0, 1], [0, 1], {
+      easing: Easing.bezier(0.85, 0, 0.15, 1),
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+    const isEntering = presentationDirection === "entering";
+    const span = axis === "x" ? 1080 : 1920;
+    const offset = isEntering ? (1 - p) * span * dir : -p * span * dir;
+    const blurAmt = Math.sin(p * Math.PI) * 15;
+    const stretch = 1 + Math.sin(p * Math.PI) * 0.14;
+    const scaleDip = 1 - Math.sin(p * Math.PI) * 0.06;
+
+    const tf =
+      axis === "x"
+        ? `translate3d(${offset}px, 0, 0) scale(${(scaleDip * stretch).toFixed(3)}, ${scaleDip.toFixed(3)})`
+        : `translate3d(0, ${offset}px, 0) scale(${scaleDip.toFixed(3)}, ${(scaleDip * stretch).toFixed(3)})`;
+
+    return (
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          transform: tf,
+          filter: blurAmt > 0.4 ? `blur(${blurAmt.toFixed(1)}px)` : "none",
+        }}
+      >
+        {children}
+      </div>
+    );
+  };
+  return { component: Component, props: {} };
+}
+
+export function irisMorph(): TransitionPresentation<Record<string, unknown>> {
+  const Component: React.FC<TransitionPresentationComponentProps<Record<string, unknown>>> = ({
+    children,
+    presentationProgress,
+    presentationDirection,
+  }) => {
+    const p = interpolate(presentationProgress, [0, 1], [0, 1], {
+      easing: Easing.bezier(0.16, 1, 0.3, 1),
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+    const isEntering = presentationDirection === "entering";
+    const radiusPct = p * 145;
+    const scale = isEntering ? 0.90 + 0.10 * p : 1 - 0.06 * p;
+    const opacity = isEntering ? 1 : Math.max(0, 1 - p * 1.15);
+
+    return (
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          transform: `scale(${scale})`,
+          clipPath: isEntering ? `circle(${radiusPct.toFixed(1)}% at 50% 54%)` : undefined,
+          opacity,
+        }}
+      >
+        {children}
+      </div>
+    );
+  };
+  return { component: Component, props: {} };
+}
+
+export function rackFocus(): TransitionPresentation<Record<string, unknown>> {
+  const Component: React.FC<TransitionPresentationComponentProps<Record<string, unknown>>> = ({
+    children,
+    presentationProgress,
+    presentationDirection,
+  }) => {
+    const p = interpolate(presentationProgress, [0, 1], [0, 1], {
+      easing: Easing.bezier(0.25, 0.1, 0.25, 1),
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+    const isEntering = presentationDirection === "entering";
+    const scale = isEntering ? 0.92 + 0.08 * p : 1 + 0.10 * p;
+    const blur = isEntering ? (1 - p) * 14 : p * 16;
+    const opacity = isEntering ? Math.min(1, p * 1.25) : Math.max(0, 1 - p * 1.2);
+
+    return (
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          transform: `scale(${scale})`,
+          opacity,
+          filter: blur > 0.4 ? `blur(${blur.toFixed(1)}px)` : "none",
+        }}
+      >
+        {children}
+      </div>
+    );
+  };
+  return { component: Component, props: {} };
+}
+
+/**
+ * Creative non-PPT `<TransitionSeries>` preset selector rotating AE-style camera/morph cuts
+ * powered by springTiming physics instead of linear PPT timing.
  */
 export function getCreativeTransition(
   index: number,
-  _width = 1080,
-  _height = 1920,
+  fps = 30,
 ) {
+  const scaleDur = (baseFrames30: number) => Math.max(8, Math.round((baseFrames30 / 30) * fps));
   const mode = index % 4;
   if (mode === 0) {
     return {
-      presentation: slide({
-        direction: "from-right",
-      }) as unknown as TransitionPresentation<Record<string, unknown>>,
-      timing: springTiming({
-        config: { damping: 200 },
-        durationInFrames: 10,
-      }),
+      presentation: zoomDive(),
+      timing: springTiming({ config: { damping: 200 }, durationInFrames: scaleDur(14) }),
     };
   }
   if (mode === 1) {
     return {
-      presentation: wipe({
-        direction: "from-bottom-left",
-      }) as unknown as TransitionPresentation<Record<string, unknown>>,
-      timing: linearTiming({ durationInFrames: 10 }),
+      presentation: whipPan("x", 1),
+      timing: springTiming({ config: { damping: 200 }, durationInFrames: scaleDur(11) }),
     };
   }
   if (mode === 2) {
     return {
-      presentation: slide({
-        direction: "from-bottom",
-      }) as unknown as TransitionPresentation<Record<string, unknown>>,
-      timing: springTiming({
-        config: { damping: 200 },
-        durationInFrames: 10,
-      }),
+      presentation: irisMorph(),
+      timing: springTiming({ config: { damping: 200 }, durationInFrames: scaleDur(14) }),
     };
   }
   return {
-    presentation: fade() as unknown as TransitionPresentation<
-      Record<string, unknown>
-    >,
-    timing: linearTiming({ durationInFrames: 10 }),
+    presentation: rackFocus(),
+    timing: springTiming({ config: { damping: 200 }, durationInFrames: scaleDur(14) }),
   };
 }
 
-/** SaaS Virtual Cursor with click ripple. */
+/** SaaS Virtual Cursor with organic curved Bezier trajectory, press tilt & eased click ripple. */
 export const VirtualCursor: React.FC<{
   fromX: number;
   fromY: number;
@@ -655,32 +868,44 @@ export const VirtualCursor: React.FC<{
   toY: number;
   startFrame: number;
   clickFrame: number;
-}> = ({ fromX, fromY, toX, toY, startFrame, clickFrame }) => {
+  arcOffset?: number;
+}> = ({ fromX, fromY, toX, toY, startFrame, clickFrame, arcOffset = 58 }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const safeFps = Math.max(1, fps);
+  const f = (n30: number) => Math.max(1, Math.round((n30 / 30) * safeFps));
   if (frame < startFrame) return null;
 
-  const moveP = interpolate(frame, [startFrame, clickFrame - 4], [0, 1], {
+  const moveP = interpolate(frame, [startFrame, Math.max(startFrame + 1, clickFrame - f(4))], [0, 1], {
     easing: getEasingFn("quintOut"),
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const x = interpolate(moveP, [0, 1], [fromX, toX]);
-  const y = interpolate(moveP, [0, 1], [fromY, toY]);
+
+  // Quadratic Bezier curve with lateral arc so cursor glides like a real hand (zero linear path)
+  const midX = (fromX + toX) / 2 - arcOffset;
+  const midY = (fromY + toY) / 2 + arcOffset * 0.65;
+  const inv = 1 - moveP;
+  const x = inv * inv * fromX + 2 * inv * moveP * midX + moveP * moveP * toX;
+  const y = inv * inv * fromY + 2 * inv * moveP * midY + moveP * moveP * toY;
+  const travelTilt = Math.sin(moveP * Math.PI) * -9;
 
   const clickScale =
-    frame >= clickFrame && frame <= clickFrame + 10
+    frame >= clickFrame && frame <= clickFrame + f(10)
       ? interpolate(
           frame,
-          [clickFrame, clickFrame + 4, clickFrame + 10],
-          [1, 0.82, 1],
+          [clickFrame, clickFrame + f(4), clickFrame + f(10)],
+          [1, 0.78, 1],
           {
+            easing: getEasingFn("backSoft"),
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           },
         )
       : 1;
 
-  const rippleP = interpolate(frame, [clickFrame, clickFrame + 16], [0, 1], {
+  const rippleP = interpolate(frame, [clickFrame, clickFrame + f(18)], [0, 1], {
+    easing: getEasingFn("expoOut"),
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -691,7 +916,7 @@ export const VirtualCursor: React.FC<{
         position: "absolute",
         left: x,
         top: y,
-        zIndex: 50,
+        zIndex: 55,
         pointerEvents: "none",
       }}
     >
@@ -699,24 +924,25 @@ export const VirtualCursor: React.FC<{
         <div
           style={{
             position: "absolute",
-            left: -18,
-            top: -18,
-            width: 44,
-            height: 44,
+            left: -20,
+            top: -20,
+            width: 48,
+            height: 48,
             borderRadius: "50%",
-            border: `3px solid ${STYLE_THEME.colors.mintBright}`,
-            transform: `scale(${0.4 + rippleP * 1.4})`,
-            opacity: 1 - rippleP,
+            border: `3.5px solid ${STYLE_THEME.colors.mintBright}`,
+            transform: `scale(${0.35 + rippleP * 1.55})`,
+            opacity: Math.max(0, 1 - rippleP),
           }}
         />
       )}
       <svg
-        width="36"
-        height="40"
+        width="38"
+        height="42"
         viewBox="0 0 28 32"
         style={{
-          transform: `scale(${clickScale})`,
-          filter: "drop-shadow(0 6px 12px rgba(15,23,42,0.28))",
+          transform: `rotate(${travelTilt.toFixed(1)}deg) scale(${clickScale})`,
+          transformOrigin: "4px 4px",
+          filter: "drop-shadow(0 6px 14px rgba(15,23,42,0.32))",
         }}
       >
         <path
@@ -790,3 +1016,77 @@ export const CornerBrackets: React.FC<{ progress: number; color?: string }> = ({
     </>
   );
 };
+
+/**
+ * AE Speed-Graph S-curve step starting strictly at 0 with strong mid-motion acceleration/deceleration.
+ * Prefer over flat multi-second expoOut/appleFluid slices so bars, needles, and lines carry punchy momentum.
+ */
+export function momentumStep(
+  frame: number,
+  startFrame: number,
+  endFrame: number,
+  curve: EasingName = "whipInOut",
+): number {
+  return interpolate(frame, [startFrame, Math.max(startFrame + 1, endFrame)], [0, 1], {
+    easing: getEasingFn(curve),
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+}
+
+/**
+ * Remotion physical spring starting strictly from 0 at `triggerFrame` with natural mass & overshoot.
+ */
+export function springStep(
+  frame: number,
+  triggerFrame: number,
+  fps: number,
+  config: { damping: number; stiffness: number; mass: number } = STYLE_THEME.springs.snappy,
+): number {
+  if (frame < triggerFrame) return 0;
+  return spring({
+    frame: frame - triggerFrame,
+    fps: Math.max(1, fps),
+    config,
+  });
+}
+
+/**
+ * Speed-Graph + Per-Item Spring stagger for charts, candles, and volume bars:
+ * each item's onset follows `clusterCurve` across `durationFrames`, then pops via independent spring physics.
+ */
+export function graphStagger(
+  frame: number,
+  startFrame: number,
+  durationFrames: number,
+  index: number,
+  count: number,
+  fps: number,
+  clusterCurve: EasingName = "snapInOut",
+  springConfig: { damping: number; stiffness: number; mass: number } = STYLE_THEME.springs.pop,
+): number {
+  const safeCount = Math.max(1, count);
+  const linearT = index / safeCount;
+  const curvedT = getEasingFn(clusterCurve)(linearT);
+  const itemStart = startFrame + curvedT * durationFrames;
+  return springStep(frame, itemStart, fps, springConfig);
+}
+
+/**
+ * Physical impact kick + damped spring settle when a spike, sweep, or critical alert hits.
+ */
+export function impactRecoil(
+  frame: number,
+  hitFrame: number,
+  fps: number,
+  strength = 1,
+): { scale: number; y: number } {
+  if (frame < hitFrame) return { scale: 1, y: 0 };
+  const elapsed = (frame - hitFrame) / Math.max(1, fps);
+  const decay = Math.exp(-elapsed * 8.5);
+  const osc = Math.sin(elapsed * Math.PI * 7.5);
+  return {
+    scale: 1 + decay * osc * 0.032 * strength,
+    y: decay * osc * 7 * strength,
+  };
+}

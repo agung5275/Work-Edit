@@ -1,11 +1,10 @@
 import React from "react";
-import { Audio, staticFile } from "remotion";
-import { TransitionSeries } from "@remotion/transitions";
+import { Audio, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { TransitionSeries, TransitionPresentation, linearTiming } from "@remotion/transitions";
+import { fade } from "@remotion/transitions/fade";
 import { MintCanvas } from "../components/MintCanvas";
-import {
-  BottomTimelineBar,
-  getCreativeTransition,
-} from "../components/MotionPrimitives";
+import { DupoinFullBleedOutro, DupoinWatermark } from "../components/DupoinBrandLayer";
+import { getCreativeTransition } from "../components/MotionPrimitives";
 import { SyncedPhraseBar, WhisperWord } from "../components/SyncedPhraseBar";
 import { SfxCascade, SfxCue } from "../components/SfxRig";
 import {
@@ -23,21 +22,14 @@ import rawCaptions from "./Konten_NFP_captions.json";
 
 const captions = rawCaptions as WhisperWord[];
 
-export const KONTEN_NFP_TOTAL_FRAMES = 2145; // 71.5s @ 30fps (VO = 70.9s + 0.6s settle)
-
-const CHAPTERS = [
-  { startFrame: 0, label: "Apa Itu NFP?" },
-  { startFrame: 217, label: "Definisi NFP" },
-  { startFrame: 473, label: "Jadwal Rilis" },
-  { startFrame: 654, label: "Pengaruh The Fed" },
-  { startFrame: 890, label: "NFP Lebih Tinggi" },
-  { startFrame: 1142, label: "Dolar vs Emas" },
-  { startFrame: 1374, label: "NFP Lebih Rendah" },
-  { startFrame: 1633, label: "3 Data Kunci" },
-  { startFrame: 1844, label: "Tips & Follow" },
-];
+export const KONTEN_NFP_TOTAL_FRAMES = 2179; // 72.63s @ 30fps (VO = 71.5s + full-bleed fade outro)
 
 export const Konten_NFP: React.FC = () => {
+  const frame = useCurrentFrame();
+  const chromeOpacity = interpolate(frame, [2113, 2129], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
   const t1 = getCreativeTransition(0); // slide from-right
   const t2 = getCreativeTransition(1); // wipe from-bottom-left
   const t3 = getCreativeTransition(2); // slide from-bottom
@@ -46,6 +38,10 @@ export const Konten_NFP: React.FC = () => {
   const t6 = getCreativeTransition(1); // wipe from-bottom-left
   const t7 = getCreativeTransition(2); // slide from-bottom
   const t8 = getCreativeTransition(3); // fade
+  const tFadeOutro = {
+    presentation: fade() as unknown as TransitionPresentation<Record<string, unknown>>,
+    timing: linearTiming({ durationInFrames: 16 }),
+  };
 
   return (
     <MintCanvas>
@@ -181,16 +177,21 @@ export const Konten_NFP: React.FC = () => {
         <TransitionSeries.Sequence durationInFrames={301}>
           <Beat9CtaFollow sceneStartMs={61467} durationInFrames={301} />
         </TransitionSeries.Sequence>
+        <TransitionSeries.Transition
+          presentation={tFadeOutro.presentation}
+          timing={tFadeOutro.timing}
+        />
+        <TransitionSeries.Sequence durationInFrames={50}>
+          <DupoinFullBleedOutro />
+        </TransitionSeries.Sequence>
       </TransitionSeries>
 
-      {/* Clean Kinetic Captions (No chunky background boxes) */}
-      <SyncedPhraseBar words={captions} variant="auto" />
+      <DupoinWatermark opacity={chromeOpacity} />
 
-      {/* Bottom Progress & Chapter Bar BELOW Visual Stage */}
-      <BottomTimelineBar
-        chapters={CHAPTERS}
-        totalFrames={KONTEN_NFP_TOTAL_FRAMES}
-      />
+      {/* Clean Kinetic Captions (No chunky background boxes) */}
+      <div style={{ opacity: chromeOpacity }}>
+        <SyncedPhraseBar words={captions} variant="auto" />
+      </div>
     </MintCanvas>
   );
 };

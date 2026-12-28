@@ -1,0 +1,872 @@
+[
+  {
+    "text": "Pagi",
+    "startMs": 0,
+    "endMs": 320,
+    "confidence": 0.778
+  },
+  {
+    "text": "ini",
+    "startMs": 320,
+    "endMs": 500,
+    "confidence": 0.993
+  },
+  {
+    "text": "banyak",
+    "startMs": 500,
+    "endMs": 880,
+    "confidence": 0.909
+  },
+  {
+    "text": "trader",
+    "startMs": 880,
+    "endMs": 1260,
+    "confidence": 0.946
+  },
+  {
+    "text": "cuma",
+    "startMs": 1260,
+    "endMs": 1560,
+    "confidence": 0.916
+  },
+  {
+    "text": "fokus",
+    "startMs": 1560,
+    "endMs": 2020,
+    "confidence": 0.991
+  },
+  {
+    "text": "mantau",
+    "startMs": 2020,
+    "endMs": 2360,
+    "confidence": 0.85
+  },
+  {
+    "text": "emas.",
+    "startMs": 2360,
+    "endMs": 2700,
+    "confidence": 0.91
+  },
+  {
+    "text": "Lupa",
+    "startMs": 2920,
+    "endMs": 3400,
+    "confidence": 0.876
+  },
+  {
+    "text": "jam",
+    "startMs": 3400,
+    "endMs": 3660,
+    "confidence": 0.971
+  },
+  {
+    "text": "setengah",
+    "startMs": 3660,
+    "endMs": 3920,
+    "confidence": 0.809
+  },
+  {
+    "text": "10",
+    "startMs": 3920,
+    "endMs": 4240,
+    "confidence": 0.789
+  },
+  {
+    "text": "sampai",
+    "startMs": 4240,
+    "endMs": 4580,
+    "confidence": 0.299
+  },
+  {
+    "text": "setengah",
+    "startMs": 4580,
+    "endMs": 4880,
+    "confidence": 0.971
+  },
+  {
+    "text": "2",
+    "startMs": 4880,
+    "endMs": 5020,
+    "confidence": 0.962
+  },
+  {
+    "text": "siang,",
+    "startMs": 5020,
+    "endMs": 5440,
+    "confidence": 0.967
+  },
+  {
+    "text": "nanti",
+    "startMs": 5640,
+    "endMs": 5880,
+    "confidence": 0.981
+  },
+  {
+    "text": "ada",
+    "startMs": 5880,
+    "endMs": 6060,
+    "confidence": 0.997
+  },
+  {
+    "text": "bom",
+    "startMs": 6060,
+    "endMs": 6400,
+    "confidence": 0.95
+  },
+  {
+    "text": "terakhir",
+    "startMs": 6400,
+    "endMs": 6900,
+    "confidence": 0.99
+  },
+  {
+    "text": "dari",
+    "startMs": 6900,
+    "endMs": 7040,
+    "confidence": 0.963
+  },
+  {
+    "text": "Jepang.",
+    "startMs": 7040,
+    "endMs": 7440,
+    "confidence": 0.882
+  },
+  {
+    "text": "Kalau",
+    "startMs": 7680,
+    "endMs": 7880,
+    "confidence": 0.953
+  },
+  {
+    "text": "Bank",
+    "startMs": 7880,
+    "endMs": 8060,
+    "confidence": 0.924
+  },
+  {
+    "text": "of",
+    "startMs": 8060,
+    "endMs": 8200,
+    "confidence": 0.941
+  },
+  {
+    "text": "Japan",
+    "startMs": 8200,
+    "endMs": 8460,
+    "confidence": 0.996
+  },
+  {
+    "text": "resmi",
+    "startMs": 8460,
+    "endMs": 8940,
+    "confidence": 0.947
+  },
+  {
+    "text": "naikkan",
+    "startMs": 8940,
+    "endMs": 9280,
+    "confidence": 0.96
+  },
+  {
+    "text": "suku",
+    "startMs": 9280,
+    "endMs": 9460,
+    "confidence": 0.797
+  },
+  {
+    "text": "bunga",
+    "startMs": 9460,
+    "endMs": 9780,
+    "confidence": 0.988
+  },
+  {
+    "text": "ke",
+    "startMs": 9780,
+    "endMs": 9880,
+    "confidence": 0.955
+  },
+  {
+    "text": "1,5",
+    "startMs": 9880,
+    "endMs": 10660,
+    "confidence": 0.942
+  },
+  {
+    "text": "persen.",
+    "startMs": 10660,
+    "endMs": 11080,
+    "confidence": 0.812
+  },
+  {
+    "text": "Rekor",
+    "startMs": 11360,
+    "endMs": 11680,
+    "confidence": 0.954
+  },
+  {
+    "text": "tertinggi",
+    "startMs": 11680,
+    "endMs": 12360,
+    "confidence": 0.912
+  },
+  {
+    "text": "sejak",
+    "startMs": 12360,
+    "endMs": 12660,
+    "confidence": 0.933
+  },
+  {
+    "text": "1995.",
+    "startMs": 12660,
+    "endMs": 13520,
+    "confidence": 0.9
+  },
+  {
+    "text": "Bukannya",
+    "startMs": 14420,
+    "endMs": 14680,
+    "confidence": 0.966
+  },
+  {
+    "text": "dolar",
+    "startMs": 14680,
+    "endMs": 15000,
+    "confidence": 0.848
+  },
+  {
+    "text": "bakal",
+    "startMs": 15000,
+    "endMs": 15260,
+    "confidence": 0.948
+  },
+  {
+    "text": "melemah",
+    "startMs": 15260,
+    "endMs": 15740,
+    "confidence": 0.85
+  },
+  {
+    "text": "dan",
+    "startMs": 15740,
+    "endMs": 15960,
+    "confidence": 0.938
+  },
+  {
+    "text": "emas",
+    "startMs": 15960,
+    "endMs": 16260,
+    "confidence": 0.996
+  },
+  {
+    "text": "langsung",
+    "startMs": 16260,
+    "endMs": 16520,
+    "confidence": 0.981
+  },
+  {
+    "text": "terbang?",
+    "startMs": 16520,
+    "endMs": 16900,
+    "confidence": 0.996
+  },
+  {
+    "text": "Justru",
+    "startMs": 17120,
+    "endMs": 17500,
+    "confidence": 0.894
+  },
+  {
+    "text": "di",
+    "startMs": 17500,
+    "endMs": 17640,
+    "confidence": 0.632
+  },
+  {
+    "text": "situ",
+    "startMs": 17640,
+    "endMs": 18020,
+    "confidence": 0.983
+  },
+  {
+    "text": "jebakannya!",
+    "startMs": 18020,
+    "endMs": 18600,
+    "confidence": 0.95
+  },
+  {
+    "text": "Angka",
+    "startMs": 18900,
+    "endMs": 19180,
+    "confidence": 0.919
+  },
+  {
+    "text": "1,5",
+    "startMs": 19180,
+    "endMs": 19800,
+    "confidence": 0.952
+  },
+  {
+    "text": "persen",
+    "startMs": 19800,
+    "endMs": 20080,
+    "confidence": 0.986
+  },
+  {
+    "text": "itu",
+    "startMs": 20080,
+    "endMs": 20320,
+    "confidence": 0.983
+  },
+  {
+    "text": "sudah",
+    "startMs": 20320,
+    "endMs": 20600,
+    "confidence": 0.967
+  },
+  {
+    "text": "di-price",
+    "startMs": 20600,
+    "endMs": 21080,
+    "confidence": 0.95
+  },
+  {
+    "text": "in",
+    "startMs": 21080,
+    "endMs": 21280,
+    "confidence": 0.857
+  },
+  {
+    "text": "pasar.",
+    "startMs": 21280,
+    "endMs": 21560,
+    "confidence": 0.799
+  },
+  {
+    "text": "Pemicu",
+    "startMs": 22120,
+    "endMs": 22460,
+    "confidence": 0.802
+  },
+  {
+    "text": "ledakan",
+    "startMs": 22460,
+    "endMs": 22920,
+    "confidence": 0.728
+  },
+  {
+    "text": "sebenarnya",
+    "startMs": 22920,
+    "endMs": 23520,
+    "confidence": 0.98
+  },
+  {
+    "text": "ada",
+    "startMs": 23520,
+    "endMs": 24040,
+    "confidence": 0.88
+  },
+  {
+    "text": "di",
+    "startMs": 24040,
+    "endMs": 24200,
+    "confidence": 0.996
+  },
+  {
+    "text": "ucapan",
+    "startMs": 24200,
+    "endMs": 24520,
+    "confidence": 0.726
+  },
+  {
+    "text": "Gubernur",
+    "startMs": 24520,
+    "endMs": 24900,
+    "confidence": 0.726
+  },
+  {
+    "text": "Ueda",
+    "startMs": 24900,
+    "endMs": 25240,
+    "confidence": 0.865
+  },
+  {
+    "text": "jam",
+    "startMs": 25240,
+    "endMs": 25600,
+    "confidence": 0.981
+  },
+  {
+    "text": "setengah",
+    "startMs": 25600,
+    "endMs": 25880,
+    "confidence": 0.993
+  },
+  {
+    "text": "2",
+    "startMs": 25880,
+    "endMs": 26020,
+    "confidence": 0.967
+  },
+  {
+    "text": "siang",
+    "startMs": 26020,
+    "endMs": 26260,
+    "confidence": 0.99
+  },
+  {
+    "text": "nanti.",
+    "startMs": 26260,
+    "endMs": 26580,
+    "confidence": 0.992
+  },
+  {
+    "text": "Ditambah,",
+    "startMs": 26580,
+    "endMs": 27540,
+    "confidence": 0.707
+  },
+  {
+    "text": "dolar",
+    "startMs": 27640,
+    "endMs": 27900,
+    "confidence": 0.547
+  },
+  {
+    "text": "yen",
+    "startMs": 27900,
+    "endMs": 28080,
+    "confidence": 0.837
+  },
+  {
+    "text": "lagi",
+    "startMs": 28080,
+    "endMs": 28260,
+    "confidence": 0.985
+  },
+  {
+    "text": "nempel",
+    "startMs": 28260,
+    "endMs": 28800,
+    "confidence": 0.856
+  },
+  {
+    "text": "zona",
+    "startMs": 28800,
+    "endMs": 29000,
+    "confidence": 0.72
+  },
+  {
+    "text": "rawan",
+    "startMs": 29000,
+    "endMs": 29240,
+    "confidence": 0.697
+  },
+  {
+    "text": "intervensi",
+    "startMs": 29240,
+    "endMs": 29880,
+    "confidence": 0.8
+  },
+  {
+    "text": "di",
+    "startMs": 29880,
+    "endMs": 30240,
+    "confidence": 0.883
+  },
+  {
+    "text": "161",
+    "startMs": 30240,
+    "endMs": 31220,
+    "confidence": 0.959
+  },
+  {
+    "text": "sampai",
+    "startMs": 31220,
+    "endMs": 31520,
+    "confidence": 0.439
+  },
+  {
+    "text": "162.",
+    "startMs": 31520,
+    "endMs": 32540,
+    "confidence": 0.988
+  },
+  {
+    "text": "Sekali",
+    "startMs": 32760,
+    "endMs": 33300,
+    "confidence": 0.962
+  },
+  {
+    "text": "carry",
+    "startMs": 33300,
+    "endMs": 33500,
+    "confidence": 0.465
+  },
+  {
+    "text": "trade",
+    "startMs": 33500,
+    "endMs": 33700,
+    "confidence": 0.826
+  },
+  {
+    "text": "dibongkar,",
+    "startMs": 33700,
+    "endMs": 34220,
+    "confidence": 0.754
+  },
+  {
+    "text": "volatilitas",
+    "startMs": 34480,
+    "endMs": 35000,
+    "confidence": 0.961
+  },
+  {
+    "text": "bisa",
+    "startMs": 35000,
+    "endMs": 35180,
+    "confidence": 0.991
+  },
+  {
+    "text": "nyebar",
+    "startMs": 35180,
+    "endMs": 35740,
+    "confidence": 0.95
+  },
+  {
+    "text": "ke",
+    "startMs": 35740,
+    "endMs": 35860,
+    "confidence": 0.885
+  },
+  {
+    "text": "mana-mana.",
+    "startMs": 35860,
+    "endMs": 36180,
+    "confidence": 0.962
+  },
+  {
+    "text": "Belum",
+    "startMs": 36480,
+    "endMs": 36720,
+    "confidence": 0.992
+  },
+  {
+    "text": "beres",
+    "startMs": 36720,
+    "endMs": 37180,
+    "confidence": 0.986
+  },
+  {
+    "text": "di",
+    "startMs": 37180,
+    "endMs": 37320,
+    "confidence": 0.899
+  },
+  {
+    "text": "situ.",
+    "startMs": 37320,
+    "endMs": 37560,
+    "confidence": 0.992
+  },
+  {
+    "text": "Tadi",
+    "startMs": 37940,
+    "endMs": 38120,
+    "confidence": 0.965
+  },
+  {
+    "text": "malam,",
+    "startMs": 38120,
+    "endMs": 38520,
+    "confidence": 0.862
+  },
+  {
+    "text": "Eropa",
+    "startMs": 38680,
+    "endMs": 38940,
+    "confidence": 0.846
+  },
+  {
+    "text": "naik",
+    "startMs": 38940,
+    "endMs": 39320,
+    "confidence": 0.992
+  },
+  {
+    "text": "ke",
+    "startMs": 39320,
+    "endMs": 39440,
+    "confidence": 0.952
+  },
+  {
+    "text": "2,75",
+    "startMs": 39440,
+    "endMs": 40180,
+    "confidence": 0.909
+  },
+  {
+    "text": "persen,",
+    "startMs": 40180,
+    "endMs": 40660,
+    "confidence": 0.888
+  },
+  {
+    "text": "sementara",
+    "startMs": 40840,
+    "endMs": 41200,
+    "confidence": 0.981
+  },
+  {
+    "text": "Inggris",
+    "startMs": 41200,
+    "endMs": 41720,
+    "confidence": 0.972
+  },
+  {
+    "text": "tahan",
+    "startMs": 41720,
+    "endMs": 42140,
+    "confidence": 0.959
+  },
+  {
+    "text": "di",
+    "startMs": 42140,
+    "endMs": 42300,
+    "confidence": 0.987
+  },
+  {
+    "text": "4",
+    "startMs": 42300,
+    "endMs": 42500,
+    "confidence": 0.993
+  },
+  {
+    "text": "persen.",
+    "startMs": 42500,
+    "endMs": 42920,
+    "confidence": 0.991
+  },
+  {
+    "text": "Akibatnya,",
+    "startMs": 43240,
+    "endMs": 43840,
+    "confidence": 0.96
+  },
+  {
+    "text": "emas",
+    "startMs": 44100,
+    "endMs": 44380,
+    "confidence": 0.966
+  },
+  {
+    "text": "masih",
+    "startMs": 44380,
+    "endMs": 44600,
+    "confidence": 0.974
+  },
+  {
+    "text": "tarik",
+    "startMs": 44600,
+    "endMs": 44980,
+    "confidence": 0.965
+  },
+  {
+    "text": "menarik",
+    "startMs": 44980,
+    "endMs": 45340,
+    "confidence": 0.992
+  },
+  {
+    "text": "di",
+    "startMs": 45340,
+    "endMs": 45460,
+    "confidence": 0.966
+  },
+  {
+    "text": "area",
+    "startMs": 45460,
+    "endMs": 45640,
+    "confidence": 0.913
+  },
+  {
+    "text": "3.610",
+    "startMs": 45640,
+    "endMs": 46880,
+    "confidence": 0.818
+  },
+  {
+    "text": "sampai",
+    "startMs": 46880,
+    "endMs": 47420,
+    "confidence": 0.914
+  },
+  {
+    "text": "3.680",
+    "startMs": 47420,
+    "endMs": 48760,
+    "confidence": 0.904
+  },
+  {
+    "text": "dolar.",
+    "startMs": 48760,
+    "endMs": 49200,
+    "confidence": 0.948
+  },
+  {
+    "text": "Apalagi",
+    "startMs": 49360,
+    "endMs": 49900,
+    "confidence": 0.981
+  },
+  {
+    "text": "malam",
+    "startMs": 49900,
+    "endMs": 50260,
+    "confidence": 0.621
+  },
+  {
+    "text": "nanti",
+    "startMs": 50260,
+    "endMs": 50540,
+    "confidence": 0.986
+  },
+  {
+    "text": "ada",
+    "startMs": 50540,
+    "endMs": 50680,
+    "confidence": 0.994
+  },
+  {
+    "text": "Quadruple",
+    "startMs": 50680,
+    "endMs": 51340,
+    "confidence": 0.962
+  },
+  {
+    "text": "Witching",
+    "startMs": 51340,
+    "endMs": 51900,
+    "confidence": 0.78
+  },
+  {
+    "text": "yang",
+    "startMs": 51900,
+    "endMs": 52140,
+    "confidence": 0.842
+  },
+  {
+    "text": "bikin",
+    "startMs": 52140,
+    "endMs": 52380,
+    "confidence": 0.996
+  },
+  {
+    "text": "likuiditas",
+    "startMs": 52380,
+    "endMs": 52820,
+    "confidence": 0.63
+  },
+  {
+    "text": "Jumat",
+    "startMs": 52820,
+    "endMs": 53180,
+    "confidence": 0.968
+  },
+  {
+    "text": "makin",
+    "startMs": 53180,
+    "endMs": 53740,
+    "confidence": 0.992
+  },
+  {
+    "text": "liar.",
+    "startMs": 53740,
+    "endMs": 54060,
+    "confidence": 0.706
+  },
+  {
+    "text": "Jangan",
+    "startMs": 54060,
+    "endMs": 54780,
+    "confidence": 0.898
+  },
+  {
+    "text": "asal",
+    "startMs": 54780,
+    "endMs": 55080,
+    "confidence": 0.946
+  },
+  {
+    "text": "entry",
+    "startMs": 55080,
+    "endMs": 55360,
+    "confidence": 0.786
+  },
+  {
+    "text": "sebelum",
+    "startMs": 55360,
+    "endMs": 55680,
+    "confidence": 0.987
+  },
+  {
+    "text": "lihat",
+    "startMs": 55680,
+    "endMs": 55900,
+    "confidence": 0.599
+  },
+  {
+    "text": "konfirmasinya.",
+    "startMs": 55900,
+    "endMs": 56580,
+    "confidence": 0.928
+  },
+  {
+    "text": "Follow",
+    "startMs": 56920,
+    "endMs": 57220,
+    "confidence": 0.771
+  },
+  {
+    "text": "Dupoin",
+    "startMs": 57220,
+    "endMs": 57540,
+    "confidence": 0.95
+  },
+  {
+    "text": "sekarang",
+    "startMs": 57540,
+    "endMs": 57880,
+    "confidence": 0.995
+  },
+  {
+    "text": "biar",
+    "startMs": 57880,
+    "endMs": 58240,
+    "confidence": 0.973
+  },
+  {
+    "text": "selalu",
+    "startMs": 58240,
+    "endMs": 58700,
+    "confidence": 0.994
+  },
+  {
+    "text": "update",
+    "startMs": 58700,
+    "endMs": 58940,
+    "confidence": 0.972
+  },
+  {
+    "text": "level",
+    "startMs": 58940,
+    "endMs": 59180,
+    "confidence": 0.983
+  },
+  {
+    "text": "pentingnya.",
+    "startMs": 59180,
+    "endMs": 59640,
+    "confidence": 0.973
+  }
+]

@@ -1,11 +1,10 @@
 import React from "react";
-import { Audio, staticFile } from "remotion";
-import { TransitionSeries } from "@remotion/transitions";
+import { Audio, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { TransitionSeries, TransitionPresentation, linearTiming } from "@remotion/transitions";
+import { fade } from "@remotion/transitions/fade";
 import { MintCanvas } from "../components/MintCanvas";
-import {
-  BottomTimelineBar,
-  getCreativeTransition,
-} from "../components/MotionPrimitives";
+import { ScalvexFullBleedOutro, ScalvexWatermark } from "../components/ScalvexBrandLayer";
+import { getCreativeTransition } from "../components/MotionPrimitives";
 import { SyncedPhraseBar, WhisperWord } from "../components/SyncedPhraseBar";
 import { SfxCascade, SfxCue } from "../components/SfxRig";
 import {
@@ -22,20 +21,14 @@ import rawCaptions from "./Vo2_V1_captions.json";
 
 const captions = rawCaptions as WhisperWord[];
 
-export const VO2_TOTAL_FRAMES = 2235; // 74.5s @ 30fps
-
-const CHAPTERS = [
-  { startFrame: 0, label: "3 Faktor Rugi" },
-  { startFrame: 123, label: "Kesalahan Trader" },
-  { startFrame: 351, label: "Risiko Margin Call" },
-  { startFrame: 548, label: "Solusi EA Scalvex" },
-  { startFrame: 884, label: "Adaptif Semua Pasar" },
-  { startFrame: 1180, label: "Keamanan & Profit" },
-  { startFrame: 1532, label: "AI Desk 24/7" },
-  { startFrame: 1891, label: "Buktikan 5 Hari" },
-];
+export const VO2_TOTAL_FRAMES = 2269; // 75.63s @ 30fps (74.5s + full-bleed fade outro)
 
 export const Vo2_V1: React.FC = () => {
+  const frame = useCurrentFrame();
+  const chromeOpacity = interpolate(frame, [2203, 2219], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
   // Clean 10-frame transitions aligned to BeatShell's 10-frame exit settle (0ms audio drift)
   const t1 = getCreativeTransition(0); // slide from-right (10f)
   const t2 = getCreativeTransition(1); // wipe from-bottom-left (10f)
@@ -44,6 +37,10 @@ export const Vo2_V1: React.FC = () => {
   const t5 = getCreativeTransition(0); // slide from-right (10f)
   const t6 = getCreativeTransition(1); // wipe from-bottom-left (10f)
   const t7 = getCreativeTransition(3); // clean fade (10f)
+  const tFadeOutro = {
+    presentation: fade() as unknown as TransitionPresentation<Record<string, unknown>>,
+    timing: linearTiming({ durationInFrames: 16 }),
+  };
 
   return (
     <MintCanvas>
@@ -153,13 +150,21 @@ export const Vo2_V1: React.FC = () => {
         <TransitionSeries.Sequence durationInFrames={344}>
           <Beat8MobileCta sceneStartMs={63040} durationInFrames={344} />
         </TransitionSeries.Sequence>
+        <TransitionSeries.Transition
+          presentation={tFadeOutro.presentation}
+          timing={tFadeOutro.timing}
+        />
+        <TransitionSeries.Sequence durationInFrames={50}>
+          <ScalvexFullBleedOutro />
+        </TransitionSeries.Sequence>
       </TransitionSeries>
 
-      {/* Clean Interactive Captions (No chunky background shapes) */}
-      <SyncedPhraseBar words={captions} variant="auto" />
+      <ScalvexWatermark opacity={chromeOpacity} />
 
-      {/* Bottom Timeline Progress Bar BELOW Visual Elements */}
-      <BottomTimelineBar chapters={CHAPTERS} totalFrames={VO2_TOTAL_FRAMES} />
+      {/* Clean Interactive Captions (No chunky background shapes) */}
+      <div style={{ opacity: chromeOpacity }}>
+        <SyncedPhraseBar words={captions} variant="auto" />
+      </div>
     </MintCanvas>
   );
 };

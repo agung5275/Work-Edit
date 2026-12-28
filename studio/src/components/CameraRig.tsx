@@ -1,5 +1,7 @@
 import React, { createContext, useContext } from "react";
 import { Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { CameraMotionBlur } from "@remotion/motion-blur";
+import { noise2D } from "@remotion/noise";
 import { EasingName, STYLE_THEME } from "../theme";
 
 function getEase(curve: EasingName = "expoOut") {
@@ -51,6 +53,8 @@ type ResolvedCameraState = {
   rotateX: number;
   rotateY: number;
   velocity: number;
+  vx: number;
+  vy: number;
 };
 
 const CameraContext = createContext<ResolvedCameraState>({
@@ -61,6 +65,8 @@ const CameraContext = createContext<ResolvedCameraState>({
   rotateX: 0,
   rotateY: 0,
   velocity: 0,
+  vx: 0,
+  vy: 0,
 });
 
 export const useCameraState = () => useContext(CameraContext);
@@ -100,7 +106,7 @@ function sampleKeyframes<
         running[k] = raw;
       }
     }
-    states.push({ f, curve: kf.curve ?? "appleFluid", vals: { ...running } });
+    states.push({ f, curve: kf.curve ?? "snapInOut", vals: { ...running } });
   }
 
   if (currentFrame <= states[0].f) return states[0].vals;
@@ -141,6 +147,8 @@ export const CameraRig: React.FC<{
   drift?: number;
   /** Automatically applies subtle motion blur proportional to fast pan/zoom whip speed. */
   autoMotionBlur?: number;
+  /** Gentle continuous zoom creep after the final keyframe so shots never freeze dead mid-hold. */
+  continuousPush?: number;
   perspectivePx?: number;
   origin?: string;
   style?: React.CSSProperties;
@@ -148,13 +156,16 @@ export const CameraRig: React.FC<{
   children,
   keyframes = [],
   drift = 0.28,
-  autoMotionBlur = 0.35,
+  autoMotionBlur = 0.45,
+  continuousPush = 0.018,
   perspectivePx = 1400,
   origin = "50% 50%",
   style,
 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
+  const safeFps = Math.max(1, fps);
+  const tSec = frame / safeFps;
 
   const camDefaults = {
     x: 0,
@@ -166,33 +177,69 @@ export const CameraRig: React.FC<{
     blur: 0,
   };
 
-  const curr = sampleKeyframes(keyframes, frame, fps, camDefaults);
-  const prev = sampleKeyframes(keyframes, Math.max(0, frame - 1), fps, camDefaults);
+  const curr = sampleKeyframes(keyframes, frame, safeFps, camDefaults);
+  const prev = sampleKeyframes(keyframes, Math.max(0, frame - 1), safeFps, camDefaults);
 
-  const dx = curr.x - prev.x;
-  const dy = curr.y - prev.y;
-  const dz = (curr.zoom - prev.zoom) * 420;
-  const velocity = Math.sqrt(dx * dx + dy * dy + dz * dz);
+  // Prevent dead freeze after final keyframe by adding smooth cinematic dolly creep
+  const lastKfFrame =
+    keyframes.length > 0
+      ? Math.max(...keyframes.map((k) => resolveFrame(k, safeFps)))
+      : 0;
+  const tailSpan = Math.max(1, durationInFrames - lastKfFrame);
+  const tailT =
+    frame > lastKfFrame && continuousPush !== 0
+      ? interpolate(frame, [lastKfFrame, lastKfFrame + tailSpan], [0, 1], {
+          easing: getEase("snapInOut"),
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      : 0;
+  const prevTailT =
+    frame - 1 > lastKfFrame && continuousPush !== 0
+      ? interpolate(frame - 1, [lastKfFrame, lastKfFrame + tailSpan], [0, 1], {
+          easing: getEase("snapInOut"),
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      : 0;
+  const zoomCreep = tailT * Math.min(0.035, continuousPush * (tailSpan / safeFps) * 0.45);
+  const prevZoomCreep = prevTailT * Math.min(0.035, continuousPush * (tailSpan / safeFps) * 0.45);
 
-  // Multi-frequency organic camera drift (AE wiggle equivalent)
-  const driftX = drift * (Math.sin(frame / 29) * 6 + Math.cos(frame / 47) * 3.5);
-  const driftY = drift * (Math.cos(frame / 33) * 5 + Math.sin(frame / 53) * 3);
-  const driftRot = drift * Math.sin(frame / 41) * 0.45;
+  const effZoom = curr.zoom + zoomCreep;
+  const prevZoom = prev.zoom + prevZoomCreep;
+
+  // Normalize velocity to a 30fps baseline so 60fps & 30fps produce consistent motion blur
+  const fpsNorm = safeFps / 30;
+  const vx = (curr.x - prev.x) * fpsNorm;
+  const vy = (curr.y - prev.y) * fpsNorm;
+  const dz = (effZoom - prevZoom) * 420 * fpsNorm;
+  const velocity = Math.sqrt(vx * vx + vy * vy + dz * dz);
+
+  // Organic non-repeating Simplex noise camera breathing (fps-independent)
+  const driftX = drift * (noise2D("cam-x", tSec * 0.55, 0) * 9);
+  const driftY = drift * (noise2D("cam-y", 0, tSec * 0.48) * 7.5);
+  const driftRot = drift * noise2D("cam-r", tSec * 0.4, 3.1) * 0.55;
 
   const finalX = curr.x + driftX;
   const finalY = curr.y + driftY;
   const finalRotate = curr.rotate + driftRot;
-  const motionBlurPx = Math.min(7, velocity * 0.085 * autoMotionBlur);
+  const motionBlurPx = Math.min(6, velocity * 0.08 * autoMotionBlur);
   const totalBlur = Math.max(curr.blur, motionBlurPx);
+
+  // Subtle directional velocity stretch on fast whip moves (AE smear feel)
+  const smearX = 1 + Math.min(0.025, Math.abs(vx) * 0.0008);
+  const smearY = 1 + Math.min(0.025, Math.abs(vy) * 0.0008);
 
   const ctxValue: ResolvedCameraState = {
     x: finalX,
     y: finalY,
-    zoom: curr.zoom,
+    zoom: effZoom,
     rotate: finalRotate,
     rotateX: curr.rotateX,
     rotateY: curr.rotateY,
     velocity,
+    vx,
+    vy,
   };
 
   return (
@@ -203,7 +250,7 @@ export const CameraRig: React.FC<{
           inset: 0,
           transformOrigin: origin,
           // Moving camera by (+x, +y) shifts world by (-x, -y)
-          transform: `perspective(${perspectivePx}px) scale(${curr.zoom}) translate3d(${-finalX}px, ${-finalY}px, 0) rotate(${finalRotate}deg) rotateX(${curr.rotateX}deg) rotateY(${curr.rotateY}deg)`,
+          transform: `perspective(${perspectivePx}px) scale(${(effZoom * smearX).toFixed(4)}, ${(effZoom * smearY).toFixed(4)}) translate3d(${-finalX}px, ${-finalY}px, 0) rotate(${finalRotate}deg) rotateX(${curr.rotateX}deg) rotateY(${curr.rotateY}deg)`,
           filter: totalBlur > 0.25 ? `blur(${totalBlur.toFixed(2)}px)` : "none",
           willChange: "transform",
           ...style,
@@ -212,6 +259,47 @@ export const CameraRig: React.FC<{
         {children}
       </div>
     </CameraContext.Provider>
+  );
+};
+
+/**
+ * True multi-subframe shutter motion blur wrapper powered by @remotion/motion-blur.
+ * Use selectively on fast hero whip/kinetic scenes so render speed stays practical while
+ * delivering genuine After Effects 180-degree shutter blur.
+ */
+export const ShutterMotionBlur: React.FC<{
+  children: React.ReactNode;
+  shutterAngle?: number;
+  samples?: number;
+}> = ({ children, shutterAngle = 180, samples = 5 }) => (
+  <CameraMotionBlur shutterAngle={shutterAngle} samples={samples}>
+    {children}
+  </CameraMotionBlur>
+);
+
+/**
+ * Deep parallax grid/bokeh plane placed INSIDE CameraRig so background depth reacts
+ * dynamically to camera pan & zoom instead of staying flat behind slides.
+ */
+export const CameraParallaxBackdrop: React.FC<{
+  depth?: number;
+  tint?: string;
+}> = ({ depth = 0.62, tint = "rgba(16, 185, 129, 0.14)" }) => {
+  const cam = useCameraState();
+  const px = -cam.x * (depth - 1) * 0.75;
+  const py = -cam.y * (depth - 1) * 0.75;
+  const pScale = 1 + (cam.zoom - 1) * (depth - 1) * 0.35;
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        inset: -120,
+        pointerEvents: "none",
+        transform: `translate3d(${px}px, ${py}px, 0) scale(${pScale})`,
+        backgroundImage: `radial-gradient(circle at 22% 28%, ${tint} 0%, transparent 42%), radial-gradient(circle at 80% 72%, ${tint} 0%, transparent 45%)`,
+      }}
+    />
   );
 };
 
@@ -251,12 +339,14 @@ export const NullParent: React.FC<{
     opacity: 1,
   };
 
-  const s = sampleKeyframes(keyframes, frame, fps, defaults);
+  const safeFps = Math.max(1, fps);
+  const tSec = frame / safeFps;
+  const s = sampleKeyframes(keyframes, frame, safeFps, defaults);
 
-  const f = wiggle?.freq ?? 0.14;
-  const wx = wiggle?.ampX ? Math.sin(frame * f) * wiggle.ampX : 0;
-  const wy = wiggle?.ampY ? Math.cos(frame * (f * 0.83)) * wiggle.ampY : 0;
-  const wr = wiggle?.ampRotate ? Math.sin(frame * (f * 0.71)) * wiggle.ampRotate : 0;
+  const f = (wiggle?.freq ?? 0.14) * 30;
+  const wx = wiggle?.ampX ? noise2D("null-x", tSec * f * 0.18, 1) * wiggle.ampX : 0;
+  const wy = wiggle?.ampY ? noise2D("null-y", 2, tSec * f * 0.16) * wiggle.ampY : 0;
+  const wr = wiggle?.ampRotate ? noise2D("null-r", tSec * f * 0.14, 3) * wiggle.ampRotate : 0;
 
   return (
     <div
@@ -330,14 +420,16 @@ export const ExplodeSatellite: React.FC<{
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const safeFps = Math.max(1, fps);
   const triggerFrame = Math.max(
     0,
-    Math.round(((triggerMs - sceneStartMs) / 1000) * fps),
+    Math.round(((triggerMs - sceneStartMs) / 1000) * safeFps),
   );
+  const scaledDur = Math.max(6, Math.round((durationFrames / 30) * safeFps));
 
   const p = interpolate(
     frame,
-    [triggerFrame, triggerFrame + durationFrames],
+    [triggerFrame, triggerFrame + scaledDur],
     [0, 1],
     {
       easing: getEase(curve),
@@ -346,7 +438,7 @@ export const ExplodeSatellite: React.FC<{
     },
   );
 
-  const idleY = Math.sin((frame + triggerFrame) / 20) * floatAmp;
+  const idleY = noise2D("sat-y", (frame + triggerFrame) / safeFps * 0.75, 0) * floatAmp;
   const x = offsetX * p;
   const y = offsetY * p + idleY;
   const scale = 0.55 + 0.45 * p;

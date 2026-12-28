@@ -1,0 +1,782 @@
+[
+  {
+    "text": "Trader",
+    "startMs": 0,
+    "endMs": 300
+  },
+  {
+    "text": "emas",
+    "startMs": 300,
+    "endMs": 580
+  },
+  {
+    "text": "sekarang",
+    "startMs": 580,
+    "endMs": 900
+  },
+  {
+    "text": "makin",
+    "startMs": 900,
+    "endMs": 1200
+  },
+  {
+    "text": "banyak",
+    "startMs": 1200,
+    "endMs": 1620
+  },
+  {
+    "text": "yang",
+    "startMs": 1620,
+    "endMs": 1800
+  },
+  {
+    "text": "pakai",
+    "startMs": 1800,
+    "endMs": 1980
+  },
+  {
+    "text": "robot.",
+    "startMs": 1980,
+    "endMs": 2260
+  },
+  {
+    "text": "Kenapa?",
+    "startMs": 2660,
+    "endMs": 3060
+  },
+  {
+    "text": "Bukan",
+    "startMs": 3920,
+    "endMs": 4320
+  },
+  {
+    "text": "karena",
+    "startMs": 4320,
+    "endMs": 4580
+  },
+  {
+    "text": "malas,",
+    "startMs": 4580,
+    "endMs": 5280
+  },
+  {
+    "text": "tapi",
+    "startMs": 5460,
+    "endMs": 5780
+  },
+  {
+    "text": "karena",
+    "startMs": 5780,
+    "endMs": 6020
+  },
+  {
+    "text": "karakter",
+    "startMs": 6020,
+    "endMs": 6420
+  },
+  {
+    "text": "emas",
+    "startMs": 6420,
+    "endMs": 6760
+  },
+  {
+    "text": "memang",
+    "startMs": 6760,
+    "endMs": 7220
+  },
+  {
+    "text": "beda.",
+    "startMs": 7220,
+    "endMs": 7740
+  },
+  {
+    "text": "Satu,",
+    "startMs": 8260,
+    "endMs": 8640
+  },
+  {
+    "text": "emas",
+    "startMs": 9060,
+    "endMs": 9380
+  },
+  {
+    "text": "bergerak",
+    "startMs": 9380,
+    "endMs": 9780
+  },
+  {
+    "text": "hampir",
+    "startMs": 9780,
+    "endMs": 10120
+  },
+  {
+    "text": "24",
+    "startMs": 10120,
+    "endMs": 10760
+  },
+  {
+    "text": "jam.",
+    "startMs": 10760,
+    "endMs": 11260
+  },
+  {
+    "text": "Sesi",
+    "startMs": 11840,
+    "endMs": 12020
+  },
+  {
+    "text": "Asia,",
+    "startMs": 12020,
+    "endMs": 12420
+  },
+  {
+    "text": "London,",
+    "startMs": 13000,
+    "endMs": 13240
+  },
+  {
+    "text": "New",
+    "startMs": 13660,
+    "endMs": 13760
+  },
+  {
+    "text": "York",
+    "startMs": 13760,
+    "endMs": 14040
+  },
+  {
+    "text": "sambung",
+    "startMs": 14040,
+    "endMs": 14660
+  },
+  {
+    "text": "menyambung",
+    "startMs": 14660,
+    "endMs": 15160
+  },
+  {
+    "text": "dan",
+    "startMs": 15160,
+    "endMs": 15640
+  },
+  {
+    "text": "sinyal",
+    "startMs": 15640,
+    "endMs": 16000
+  },
+  {
+    "text": "sering",
+    "startMs": 16000,
+    "endMs": 16260
+  },
+  {
+    "text": "muncul",
+    "startMs": 16260,
+    "endMs": 16520
+  },
+  {
+    "text": "jam",
+    "startMs": 16520,
+    "endMs": 16760
+  },
+  {
+    "text": "2",
+    "startMs": 16760,
+    "endMs": 16960
+  },
+  {
+    "text": "pagi.",
+    "startMs": 16960,
+    "endMs": 17440
+  },
+  {
+    "text": "Manual",
+    "startMs": 17860,
+    "endMs": 18280
+  },
+  {
+    "text": "bakal",
+    "startMs": 18280,
+    "endMs": 18640
+  },
+  {
+    "text": "kelelahan,",
+    "startMs": 18640,
+    "endMs": 19300
+  },
+  {
+    "text": "sementara",
+    "startMs": 19560,
+    "endMs": 19960
+  },
+  {
+    "text": "robot",
+    "startMs": 19960,
+    "endMs": 20320
+  },
+  {
+    "text": "jalan",
+    "startMs": 20320,
+    "endMs": 21000
+  },
+  {
+    "text": "terus.",
+    "startMs": 21000,
+    "endMs": 21240
+  },
+  {
+    "text": "Dua,",
+    "startMs": 21900,
+    "endMs": 22240
+  },
+  {
+    "text": "emas",
+    "startMs": 22700,
+    "endMs": 23020
+  },
+  {
+    "text": "itu",
+    "startMs": 23020,
+    "endMs": 23220
+  },
+  {
+    "text": "sangat",
+    "startMs": 23220,
+    "endMs": 23720
+  },
+  {
+    "text": "volatil.",
+    "startMs": 23720,
+    "endMs": 24320
+  },
+  {
+    "text": "Satu",
+    "startMs": 24320,
+    "endMs": 25100
+  },
+  {
+    "text": "berita",
+    "startMs": 25100,
+    "endMs": 25360
+  },
+  {
+    "text": "The Fed",
+    "startMs": 25360,
+    "endMs": 25800
+  },
+  {
+    "text": "atau",
+    "startMs": 25800,
+    "endMs": 26000
+  },
+  {
+    "text": "data",
+    "startMs": 26000,
+    "endMs": 26240
+  },
+  {
+    "text": "inflasi,",
+    "startMs": 26240,
+    "endMs": 26800
+  },
+  {
+    "text": "harga",
+    "startMs": 27220,
+    "endMs": 27520
+  },
+  {
+    "text": "bisa",
+    "startMs": 27520,
+    "endMs": 27700
+  },
+  {
+    "text": "loncat",
+    "startMs": 27700,
+    "endMs": 28160
+  },
+  {
+    "text": "ratusan",
+    "startMs": 28160,
+    "endMs": 28740
+  },
+  {
+    "text": "pips",
+    "startMs": 28740,
+    "endMs": 29140
+  },
+  {
+    "text": "dalam",
+    "startMs": 29140,
+    "endMs": 29340
+  },
+  {
+    "text": "hitungan",
+    "startMs": 29340,
+    "endMs": 29680
+  },
+  {
+    "text": "menit.",
+    "startMs": 29680,
+    "endMs": 30000
+  },
+  {
+    "text": "Manusia",
+    "startMs": 30380,
+    "endMs": 30900
+  },
+  {
+    "text": "butuh",
+    "startMs": 30900,
+    "endMs": 31120
+  },
+  {
+    "text": "waktu",
+    "startMs": 31120,
+    "endMs": 31500
+  },
+  {
+    "text": "buat",
+    "startMs": 31500,
+    "endMs": 31800
+  },
+  {
+    "text": "bereaksi.",
+    "startMs": 31800,
+    "endMs": 32200
+  },
+  {
+    "text": "Sedangkan",
+    "startMs": 32680,
+    "endMs": 33080
+  },
+  {
+    "text": "robot,",
+    "startMs": 33080,
+    "endMs": 33380
+  },
+  {
+    "text": "eksekusi",
+    "startMs": 33620,
+    "endMs": 34120
+  },
+  {
+    "text": "dalam",
+    "startMs": 34120,
+    "endMs": 34360
+  },
+  {
+    "text": "mili",
+    "startMs": 34360,
+    "endMs": 34860
+  },
+  {
+    "text": "detik.",
+    "startMs": 34860,
+    "endMs": 35220
+  },
+  {
+    "text": "Tiga,",
+    "startMs": 35780,
+    "endMs": 36080
+  },
+  {
+    "text": "soal",
+    "startMs": 36460,
+    "endMs": 36740
+  },
+  {
+    "text": "emosi.",
+    "startMs": 36740,
+    "endMs": 37140
+  },
+  {
+    "text": "Loss",
+    "startMs": 37820,
+    "endMs": 37940
+  },
+  {
+    "text": "sekali",
+    "startMs": 37940,
+    "endMs": 38180
+  },
+  {
+    "text": "panik,",
+    "startMs": 38180,
+    "endMs": 38720
+  },
+  {
+    "text": "loss",
+    "startMs": 39020,
+    "endMs": 39320
+  },
+  {
+    "text": "dua",
+    "startMs": 39320,
+    "endMs": 39520
+  },
+  {
+    "text": "kali",
+    "startMs": 39520,
+    "endMs": 39800
+  },
+  {
+    "text": "balas",
+    "startMs": 39800,
+    "endMs": 40300
+  },
+  {
+    "text": "dendam.",
+    "startMs": 40300,
+    "endMs": 40660
+  },
+  {
+    "text": "Lot",
+    "startMs": 41080,
+    "endMs": 41340
+  },
+  {
+    "text": "diperbesar,",
+    "startMs": 41340,
+    "endMs": 41980
+  },
+  {
+    "text": "stop",
+    "startMs": 42360,
+    "endMs": 42580
+  },
+  {
+    "text": "loss",
+    "startMs": 42580,
+    "endMs": 42800
+  },
+  {
+    "text": "malah",
+    "startMs": 42800,
+    "endMs": 43040
+  },
+  {
+    "text": "dihapus.",
+    "startMs": 43040,
+    "endMs": 43640
+  },
+  {
+    "text": "Robot",
+    "startMs": 44100,
+    "endMs": 44400
+  },
+  {
+    "text": "gak",
+    "startMs": 44400,
+    "endMs": 44600
+  },
+  {
+    "text": "kenal",
+    "startMs": 44600,
+    "endMs": 44860
+  },
+  {
+    "text": "emosi.",
+    "startMs": 44860,
+    "endMs": 45260
+  },
+  {
+    "text": "Dia",
+    "startMs": 45740,
+    "endMs": 45880
+  },
+  {
+    "text": "cuma",
+    "startMs": 45880,
+    "endMs": 46060
+  },
+  {
+    "text": "patuh",
+    "startMs": 46060,
+    "endMs": 46580
+  },
+  {
+    "text": "sama",
+    "startMs": 46580,
+    "endMs": 46740
+  },
+  {
+    "text": "aturan",
+    "startMs": 46740,
+    "endMs": 47060
+  },
+  {
+    "text": "yang",
+    "startMs": 47060,
+    "endMs": 47220
+  },
+  {
+    "text": "kamu",
+    "startMs": 47220,
+    "endMs": 47380
+  },
+  {
+    "text": "kasih.",
+    "startMs": 47380,
+    "endMs": 47680
+  },
+  {
+    "text": "Empat,",
+    "startMs": 48300,
+    "endMs": 48640
+  },
+  {
+    "text": "bisa",
+    "startMs": 49100,
+    "endMs": 49260
+  },
+  {
+    "text": "diuji",
+    "startMs": 49260,
+    "endMs": 49620
+  },
+  {
+    "text": "dulu.",
+    "startMs": 49620,
+    "endMs": 49860
+  },
+  {
+    "text": "Sebelum",
+    "startMs": 49860,
+    "endMs": 50700
+  },
+  {
+    "text": "pakai",
+    "startMs": 50700,
+    "endMs": 50920
+  },
+  {
+    "text": "uang",
+    "startMs": 50920,
+    "endMs": 51120
+  },
+  {
+    "text": "beneran,",
+    "startMs": 51120,
+    "endMs": 51560
+  },
+  {
+    "text": "strategi",
+    "startMs": 51880,
+    "endMs": 52360
+  },
+  {
+    "text": "robot",
+    "startMs": 52360,
+    "endMs": 52540
+  },
+  {
+    "text": "bisa",
+    "startMs": 52540,
+    "endMs": 52800
+  },
+  {
+    "text": "di-backtest",
+    "startMs": 52800,
+    "endMs": 53520
+  },
+  {
+    "text": "di",
+    "startMs": 53520,
+    "endMs": 53660
+  },
+  {
+    "text": "data",
+    "startMs": 53660,
+    "endMs": 53800
+  },
+  {
+    "text": "historis.",
+    "startMs": 53800,
+    "endMs": 54480
+  },
+  {
+    "text": "Drawdown,",
+    "startMs": 54780,
+    "endMs": 55420
+  },
+  {
+    "text": "win",
+    "startMs": 55740,
+    "endMs": 55900
+  },
+  {
+    "text": "rate,",
+    "startMs": 55900,
+    "endMs": 56160
+  },
+  {
+    "text": "dan",
+    "startMs": 56320,
+    "endMs": 56560
+  },
+  {
+    "text": "profit",
+    "startMs": 56560,
+    "endMs": 56900
+  },
+  {
+    "text": "factor",
+    "startMs": 56900,
+    "endMs": 57280
+  },
+  {
+    "text": "kelihatan",
+    "startMs": 57280,
+    "endMs": 57780
+  },
+  {
+    "text": "semua.",
+    "startMs": 57780,
+    "endMs": 58120
+  },
+  {
+    "text": "Tapi",
+    "startMs": 58580,
+    "endMs": 58840
+  },
+  {
+    "text": "ingat,",
+    "startMs": 58840,
+    "endMs": 59180
+  },
+  {
+    "text": "robot",
+    "startMs": 59480,
+    "endMs": 59840
+  },
+  {
+    "text": "bukan",
+    "startMs": 59840,
+    "endMs": 60320
+  },
+  {
+    "text": "mesin",
+    "startMs": 60320,
+    "endMs": 60660
+  },
+  {
+    "text": "uang.",
+    "startMs": 60660,
+    "endMs": 60980
+  },
+  {
+    "text": "Kalau",
+    "startMs": 61400,
+    "endMs": 61580
+  },
+  {
+    "text": "strateginya",
+    "startMs": 61580,
+    "endMs": 62120
+  },
+  {
+    "text": "jelek,",
+    "startMs": 62120,
+    "endMs": 62460
+  },
+  {
+    "text": "robot",
+    "startMs": 62740,
+    "endMs": 63060
+  },
+  {
+    "text": "cuma",
+    "startMs": 63060,
+    "endMs": 63260
+  },
+  {
+    "text": "bikin",
+    "startMs": 63260,
+    "endMs": 63560
+  },
+  {
+    "text": "rugi",
+    "startMs": 63560,
+    "endMs": 63940
+  },
+  {
+    "text": "lebih",
+    "startMs": 63940,
+    "endMs": 64080
+  },
+  {
+    "text": "cepat.",
+    "startMs": 64080,
+    "endMs": 64480
+  },
+  {
+    "text": "Jadi,",
+    "startMs": 64920,
+    "endMs": 65200
+  },
+  {
+    "text": "masih",
+    "startMs": 65620,
+    "endMs": 65840
+  },
+  {
+    "text": "mau",
+    "startMs": 65840,
+    "endMs": 66000
+  },
+  {
+    "text": "trading",
+    "startMs": 66000,
+    "endMs": 66260
+  },
+  {
+    "text": "emas",
+    "startMs": 66260,
+    "endMs": 66580
+  },
+  {
+    "text": "pakai",
+    "startMs": 66580,
+    "endMs": 66820
+  },
+  {
+    "text": "emosi",
+    "startMs": 66820,
+    "endMs": 67240
+  },
+  {
+    "text": "atau",
+    "startMs": 67240,
+    "endMs": 67820
+  },
+  {
+    "text": "siap",
+    "startMs": 67820,
+    "endMs": 68220
+  },
+  {
+    "text": "percayakan",
+    "startMs": 68220,
+    "endMs": 68640
+  },
+  {
+    "text": "ke aturan?",
+    "startMs": 68640,
+    "endMs": 69080
+  },
+  {
+    "text": "Tulis",
+    "startMs": 69540,
+    "endMs": 69860
+  },
+  {
+    "text": "di",
+    "startMs": 69860,
+    "endMs": 69940
+  },
+  {
+    "text": "komentar.",
+    "startMs": 69940,
+    "endMs": 70320
+  }
+]

@@ -1,5 +1,5 @@
 import React from "react";
-import { Audio, staticFile } from "remotion";
+import { Audio, interpolate, staticFile, useCurrentFrame } from "remotion";
 import {
   TransitionSeries,
   TransitionPresentation,
@@ -9,9 +9,10 @@ import {
 import { slide } from "@remotion/transitions/slide";
 import { wipe } from "@remotion/transitions/wipe";
 import { flip } from "@remotion/transitions/flip";
+import { fade } from "@remotion/transitions/fade";
 import { clockWipe } from "@remotion/transitions/clock-wipe";
 import { MintCanvas } from "../components/MintCanvas";
-import { BottomTimelineBar } from "../components/MotionPrimitives";
+import { ScalvexFullBleedOutro, ScalvexWatermark } from "../components/ScalvexBrandLayer";
 import { SyncedPhraseBar, WhisperWord } from "../components/SyncedPhraseBar";
 import { SfxCascade, SfxCue } from "../components/SfxRig";
 import {
@@ -26,16 +27,7 @@ import rawCaptions from "./Scalvex_2_captions.json";
 
 const captions = rawCaptions as WhisperWord[];
 
-export const SCALVEX_2_TOTAL_FRAMES = 1596; // 53.2s @ 30fps (VO = 52.6s + 0.6s settle)
-
-const CHAPTERS = [
-  { startFrame: 0, label: "2 Agenda Emas" },
-  { startFrame: 151, label: "9 Des • FOMC 95%" },
-  { startFrame: 417, label: "Nada The Fed" },
-  { startFrame: 704, label: "10 Des • CPI" },
-  { startFrame: 1017, label: "Jam Rilis WIB" },
-  { startFrame: 1322, label: "Stop Loss & Follow" },
-];
+export const SCALVEX_2_TOTAL_FRAMES = 1630; // 54.33s @ 30fps (53.2s + full-bleed fade outro)
 
 function makeTransition(kind: "slideR" | "wipeBL" | "flip" | "clock" | "slideB") {
   if (kind === "slideR") {
@@ -69,11 +61,20 @@ function makeTransition(kind: "slideR" | "wipeBL" | "flip" | "clock" | "slideB")
 }
 
 export const Scalvex_2: React.FC = () => {
+  const frame = useCurrentFrame();
+  const chromeOpacity = interpolate(frame, [1564, 1580], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
   const t1 = makeTransition("flip");
   const t2 = makeTransition("wipeBL");
   const t3 = makeTransition("clock");
   const t4 = makeTransition("slideR");
   const t5 = makeTransition("slideB");
+  const tFadeOutro = {
+    presentation: fade() as unknown as TransitionPresentation<Record<string, unknown>>,
+    timing: linearTiming({ durationInFrames: 16 }),
+  };
 
   return (
     <MintCanvas>
@@ -157,16 +158,21 @@ export const Scalvex_2: React.FC = () => {
         <TransitionSeries.Sequence durationInFrames={274}>
           <Beat6BookmarkAndSl sceneStartMs={44067} durationInFrames={274} />
         </TransitionSeries.Sequence>
+        <TransitionSeries.Transition
+          presentation={tFadeOutro.presentation}
+          timing={tFadeOutro.timing}
+        />
+        <TransitionSeries.Sequence durationInFrames={50}>
+          <ScalvexFullBleedOutro />
+        </TransitionSeries.Sequence>
       </TransitionSeries>
 
-      {/* Clean Kinetic Captions */}
-      <SyncedPhraseBar words={captions} variant="auto" />
+      <ScalvexWatermark opacity={chromeOpacity} />
 
-      {/* Bottom Progress & Chapter Bar */}
-      <BottomTimelineBar
-        chapters={CHAPTERS}
-        totalFrames={SCALVEX_2_TOTAL_FRAMES}
-      />
+      {/* Clean Kinetic Captions */}
+      <div style={{ opacity: chromeOpacity }}>
+        <SyncedPhraseBar words={captions} variant="auto" />
+      </div>
     </MintCanvas>
   );
 };

@@ -1,5 +1,5 @@
 import React from "react";
-import { Audio, Sequence, staticFile } from "remotion";
+import { Audio, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import {
   CafeOrderCard,
   DMCallToActionCard,
@@ -22,10 +22,8 @@ import {
 } from "../components/FintechScenes";
 import { MintCanvas } from "../components/MintCanvas";
 import { GoldBarsVector } from "../components/MintPrimitives";
-import {
-  DynamicIslandPill,
-  SceneMotionWrapper,
-} from "../components/MotionPrimitives";
+import { DupoinFullBleedOutro, DupoinWatermark } from "../components/DupoinBrandLayer";
+import { SceneMotionWrapper } from "../components/MotionPrimitives";
 import { SyncedPhraseBar } from "../components/SyncedPhraseBar";
 import { STYLE_THEME } from "../theme";
 import captions from "./Vo1_V2_Revisi_captions.json";
@@ -74,24 +72,25 @@ const SfxCue: React.FC<{ from: number; file: string; volume?: number }> = ({
   </Sequence>
 );
 
-const CHAPTERS = [
-  { startFrame: 0, label: "Modal $50 · MyBank" },
-  { startFrame: 118, label: "Kebiasaan Pengeluaran" },
-  { startFrame: 585, label: "Trading Gold · XAU/USD" },
-  { startFrame: 1389, label: "3 Benefit Gratis" },
-  { startFrame: 1959, label: "Dupoin Jakarta 2" },
-];
+export const VO1_V2_REVISI_TOTAL_FRAMES = 2455;
 
 export const Vo1_V2_Revisi: React.FC = () => {
+  const frame = useCurrentFrame();
+  const chromeOpacity = interpolate(frame, [2389, 2405], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
   return (
     <MintCanvas showGrid>
       <Audio src={staticFile("episodes/Vo1_V2_Revisi/vo_clean.m4a")} />
 
-      {/* Apple Dynamic Island top chapter & progress pill */}
-      <DynamicIslandPill chapters={CHAPTERS} totalFrames={2405} />
+      <DupoinWatermark opacity={chromeOpacity} />
 
       {/* Progressive word-synced captions */}
-      <SyncedPhraseBar words={captions} topOffset={328} fontSize={54} />
+      <div style={{ opacity: chromeOpacity }}>
+        <SyncedPhraseBar words={captions} topOffset={328} fontSize={54} />
+      </div>
 
       {/* UI SFX cues */}
       <SfxCue from={28} file="mouse-click.wav" volume={0.15} />
@@ -231,6 +230,10 @@ export const Vo1_V2_Revisi: React.FC = () => {
       <CenteredStage from={2205} durationInFrames={200}>
         <DMCallToActionCard />
       </CenteredStage>
+
+      <Sequence from={2397} durationInFrames={58}>
+        <DupoinFullBleedOutro fadeBgFrames={14} />
+      </Sequence>
     </MintCanvas>
   );
 };

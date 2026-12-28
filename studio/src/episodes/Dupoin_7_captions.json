@@ -1,0 +1,537 @@
+[
+  {
+    "text": "Emas",
+    "startMs": 0,
+    "endMs": 340
+  },
+  {
+    "text": "sempat",
+    "startMs": 340,
+    "endMs": 620
+  },
+  {
+    "text": "menguat",
+    "startMs": 620,
+    "endMs": 1080
+  },
+  {
+    "text": "di",
+    "startMs": 1080,
+    "endMs": 1260
+  },
+  {
+    "text": "sesi",
+    "startMs": 1260,
+    "endMs": 1380
+  },
+  {
+    "text": "Asia",
+    "startMs": 1380,
+    "endMs": 1660
+  },
+  {
+    "text": "tadi,",
+    "startMs": 1660,
+    "endMs": 2060
+  },
+  {
+    "text": "tapi",
+    "startMs": 2480,
+    "endMs": 2720
+  },
+  {
+    "text": "kok",
+    "startMs": 2720,
+    "endMs": 2840
+  },
+  {
+    "text": "masuk",
+    "startMs": 2840,
+    "endMs": 3060
+  },
+  {
+    "text": "sesi",
+    "startMs": 3060,
+    "endMs": 3280
+  },
+  {
+    "text": "Eropa",
+    "startMs": 3280,
+    "endMs": 3760
+  },
+  {
+    "text": "malah",
+    "startMs": 3760,
+    "endMs": 4020
+  },
+  {
+    "text": "mandek",
+    "startMs": 4020,
+    "endMs": 4440
+  },
+  {
+    "text": "di",
+    "startMs": 4440,
+    "endMs": 4560
+  },
+  {
+    "text": "tempat?",
+    "startMs": 4560,
+    "endMs": 4860
+  },
+  {
+    "text": "Hati",
+    "startMs": 5540,
+    "endMs": 5820
+  },
+  {
+    "text": "-hati,",
+    "startMs": 5820,
+    "endMs": 6120
+  },
+  {
+    "text": "ini",
+    "startMs": 6560,
+    "endMs": 6820
+  },
+  {
+    "text": "bukan",
+    "startMs": 6820,
+    "endMs": 7100
+  },
+  {
+    "text": "sinyal",
+    "startMs": 7100,
+    "endMs": 7420
+  },
+  {
+    "text": "tenang.",
+    "startMs": 7420,
+    "endMs": 7840
+  },
+  {
+    "text": "Dolar",
+    "startMs": 8380,
+    "endMs": 8620
+  },
+  {
+    "text": "Amerika",
+    "startMs": 8620,
+    "endMs": 9060
+  },
+  {
+    "text": "cuma",
+    "startMs": 9060,
+    "endMs": 9320
+  },
+  {
+    "text": "lagi",
+    "startMs": 9320,
+    "endMs": 9560
+  },
+  {
+    "text": "ambil",
+    "startMs": 9560,
+    "endMs": 9820
+  },
+  {
+    "text": "napas",
+    "startMs": 9820,
+    "endMs": 10340
+  },
+  {
+    "text": "setelah",
+    "startMs": 10340,
+    "endMs": 10820
+  },
+  {
+    "text": "penjualan",
+    "startMs": 10820,
+    "endMs": 11200
+  },
+  {
+    "text": "retail",
+    "startMs": 11200,
+    "endMs": 11460
+  },
+  {
+    "text": "inti",
+    "startMs": 11460,
+    "endMs": 11880
+  },
+  {
+    "text": "naik",
+    "startMs": 11880,
+    "endMs": 12120
+  },
+  {
+    "text": "0",
+    "startMs": 12120,
+    "endMs": 12460
+  },
+  {
+    "text": ",7",
+    "startMs": 12460,
+    "endMs": 12900
+  },
+  {
+    "text": "%",
+    "startMs": 12900,
+    "endMs": 13260
+  },
+  {
+    "text": "dan",
+    "startMs": 13260,
+    "endMs": 13760
+  },
+  {
+    "text": "komentar",
+    "startMs": 13760,
+    "endMs": 14100
+  },
+  {
+    "text": "hawkish",
+    "startMs": 14100,
+    "endMs": 14620
+  },
+  {
+    "text": "The",
+    "startMs": 14620,
+    "endMs": 14760
+  },
+  {
+    "text": "Fed.",
+    "startMs": 14760,
+    "endMs": 14980
+  },
+  {
+    "text": "Di",
+    "startMs": 15560,
+    "endMs": 15760
+  },
+  {
+    "text": "sisi",
+    "startMs": 15760,
+    "endMs": 15940
+  },
+  {
+    "text": "lain,",
+    "startMs": 15940,
+    "endMs": 16240
+  },
+  {
+    "text": "ketegangan",
+    "startMs": 16620,
+    "endMs": 17100
+  },
+  {
+    "text": "di",
+    "startMs": 17100,
+    "endMs": 17200
+  },
+  {
+    "text": "selat",
+    "startMs": 17200,
+    "endMs": 17420
+  },
+  {
+    "text": "Hormuz",
+    "startMs": 17420,
+    "endMs": 17820
+  },
+  {
+    "text": "ikut",
+    "startMs": 17820,
+    "endMs": 18160
+  },
+  {
+    "text": "menahan",
+    "startMs": 18160,
+    "endMs": 18400
+  },
+  {
+    "text": "harga",
+    "startMs": 18400,
+    "endMs": 18920
+  },
+  {
+    "text": "biar",
+    "startMs": 18920,
+    "endMs": 19260
+  },
+  {
+    "text": "nggak",
+    "startMs": 19260,
+    "endMs": 19400
+  },
+  {
+    "text": "langsung",
+    "startMs": 19400,
+    "endMs": 19720
+  },
+  {
+    "text": "anjlok.",
+    "startMs": 19720,
+    "endMs": 20220
+  },
+  {
+    "text": "Jadi",
+    "startMs": 20620,
+    "endMs": 20980
+  },
+  {
+    "text": "emas",
+    "startMs": 20980,
+    "endMs": 21460
+  },
+  {
+    "text": "lagi",
+    "startMs": 21460,
+    "endMs": 21700
+  },
+  {
+    "text": "terjepit",
+    "startMs": 21700,
+    "endMs": 22220
+  },
+  {
+    "text": "dua",
+    "startMs": 22220,
+    "endMs": 22460
+  },
+  {
+    "text": "kekuatan",
+    "startMs": 22460,
+    "endMs": 22800
+  },
+  {
+    "text": "besar",
+    "startMs": 22800,
+    "endMs": 23120
+  },
+  {
+    "text": "dan",
+    "startMs": 23120,
+    "endMs": 23720
+  },
+  {
+    "text": "penentunya",
+    "startMs": 23720,
+    "endMs": 24220
+  },
+  {
+    "text": "keluar",
+    "startMs": 24220,
+    "endMs": 24660
+  },
+  {
+    "text": "malam",
+    "startMs": 24660,
+    "endMs": 25080
+  },
+  {
+    "text": "ini",
+    "startMs": 25080,
+    "endMs": 25300
+  },
+  {
+    "text": "jam",
+    "startMs": 25300,
+    "endMs": 25540
+  },
+  {
+    "text": "setengah",
+    "startMs": 25540,
+    "endMs": 25920
+  },
+  {
+    "text": "sembilan",
+    "startMs": 25920,
+    "endMs": 26240
+  },
+  {
+    "text": "di",
+    "startMs": 26240,
+    "endMs": 26680
+  },
+  {
+    "text": "data",
+    "startMs": 26680,
+    "endMs": 26880
+  },
+  {
+    "text": "initial",
+    "startMs": 26880,
+    "endMs": 27440
+  },
+  {
+    "text": "jobless",
+    "startMs": 27440,
+    "endMs": 27900
+  },
+  {
+    "text": "claims.",
+    "startMs": 27900,
+    "endMs": 28220
+  },
+  {
+    "text": "Prediksinya",
+    "startMs": 28220,
+    "endMs": 29180
+  },
+  {
+    "text": "195",
+    "startMs": 29180,
+    "endMs": 30060
+  },
+  {
+    "text": ".000",
+    "startMs": 30060,
+    "endMs": 31000
+  },
+  {
+    "text": "dari",
+    "startMs": 31000,
+    "endMs": 31200
+  },
+  {
+    "text": "sebelumnya",
+    "startMs": 31200,
+    "endMs": 31720
+  },
+  {
+    "text": "193",
+    "startMs": 31720,
+    "endMs": 32940
+  },
+  {
+    "text": ".000.",
+    "startMs": 32940,
+    "endMs": 33860
+  },
+  {
+    "text": "Selama",
+    "startMs": 33860,
+    "endMs": 34180
+  },
+  {
+    "text": "harga",
+    "startMs": 34180,
+    "endMs": 34480
+  },
+  {
+    "text": "belum",
+    "startMs": 34480,
+    "endMs": 34620
+  },
+  {
+    "text": "keluar",
+    "startMs": 34620,
+    "endMs": 34960
+  },
+  {
+    "text": "dari",
+    "startMs": 34960,
+    "endMs": 35200
+  },
+  {
+    "text": "pivot",
+    "startMs": 35200,
+    "endMs": 35420
+  },
+  {
+    "text": "3691,",
+    "startMs": 35420,
+    "endMs": 36960
+  },
+  {
+    "text": "perhatikan",
+    "startMs": 37740,
+    "endMs": 38200
+  },
+  {
+    "text": "batas",
+    "startMs": 38200,
+    "endMs": 38580
+  },
+  {
+    "text": "3678",
+    "startMs": 38580,
+    "endMs": 39960
+  },
+  {
+    "text": "di",
+    "startMs": 39960,
+    "endMs": 40460
+  },
+  {
+    "text": "bawah",
+    "startMs": 40460,
+    "endMs": 41100
+  },
+  {
+    "text": "dan",
+    "startMs": 41100,
+    "endMs": 41240
+  },
+  {
+    "text": "3710",
+    "startMs": 41240,
+    "endMs": 42520
+  },
+  {
+    "text": "di",
+    "startMs": 42520,
+    "endMs": 42840
+  },
+  {
+    "text": "atas.",
+    "startMs": 42840,
+    "endMs": 43320
+  },
+  {
+    "text": "Simpan",
+    "startMs": 43600,
+    "endMs": 44080
+  },
+  {
+    "text": "level",
+    "startMs": 44080,
+    "endMs": 44280
+  },
+  {
+    "text": "ini",
+    "startMs": 44280,
+    "endMs": 44560
+  },
+  {
+    "text": "dan",
+    "startMs": 44560,
+    "endMs": 44900
+  },
+  {
+    "text": "pantau",
+    "startMs": 44900,
+    "endMs": 45400
+  },
+  {
+    "text": "updatenya",
+    "startMs": 45400,
+    "endMs": 45860
+  },
+  {
+    "text": "di",
+    "startMs": 45860,
+    "endMs": 46060
+  },
+  {
+    "text": "Du",
+    "startMs": 46060,
+    "endMs": 46220
+  },
+  {
+    "text": "poin.",
+    "startMs": 46220,
+    "endMs": 46500
+  }
+]
