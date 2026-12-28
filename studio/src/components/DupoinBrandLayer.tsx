@@ -23,7 +23,7 @@ export const DupoinWatermark: React.FC<{ opacity?: number }> = ({
       opacity,
     }}
   >
-    <style>{`@font-face { font-family: 'DupoinWatermark'; src: url('${staticFile("brands/dupoin/ARIALBD.TTF")}') format('truetype'); }`}</style>
+    <style>{`@font-face { font-family: 'DupoinWatermark'; src: url('${staticFile("brands/Dupoin/ARIALBD.TTF")}') format('truetype'); }`}</style>
     www.dupoinjkt2.com
   </div>
 );
@@ -64,7 +64,7 @@ export const DupoinFullBleedOutro: React.FC<{ fadeBgFrames?: number }> = ({
       }}
     >
       <Img
-        src={staticFile("brands/dupoin/logo.png")}
+        src={staticFile("brands/Dupoin/logo.png")}
         style={{
           width: "100%",
           height: "100%",
