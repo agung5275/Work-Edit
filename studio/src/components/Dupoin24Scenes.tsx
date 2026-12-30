@@ -273,22 +273,22 @@ export const D24A: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // "merosot sekitar 16%" -> 2140ms..3920ms (f=64..118)
-  const dropProg = interpolate(frame, [58, 114], [0, 1], {
+  // "merosot lebih dari 20%" -> 2490ms..4590ms (f=75..138)
+  const dropProg = interpolate(frame, [74, 134], [0, 1], {
     easing: easeCurve("expoOut"),
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const pctVal = Math.round(16 * dropProg);
+  const pctVal = Math.round(20 * dropProg);
 
-  // "tekanan suku bunga belum berhenti" -> 11020ms (f=331)
-  const rateRecoil = impactRecoil(frame, 331, fps, 14);
+  // "tekanan suku bunga belum berhenti" -> 11650ms (f=350)
+  const rateRecoil = impactRecoil(frame, 350, fps, 14);
 
   const annualBars = [
     { yr: "'23", val: 0.56, bull: true, lbl: "+13%" },
     { yr: "'24", val: 0.78, bull: true, lbl: "+27%" },
     { yr: "'25", val: 0.62, bull: true, lbl: "+19%" },
-    { yr: "'26", val: 0.72, bull: false, lbl: "-16%" },
+    { yr: "'26", val: 0.78, bull: false, lbl: "-20%+" },
   ];
 
   return (
@@ -315,7 +315,7 @@ export const D24A: React.FC = () => {
                   Terburuk Sejak 2013
                 </div>
               </div>
-              <VoSyncedReveal triggerMs={5160} sceneStartMs={0} durationFrames={14} curve="expoOut" floatAmp={2}>
+              <VoSyncedReveal triggerMs={5790} sceneStartMs={0} durationFrames={14} curve="expoOut" floatAmp={2}>
                 <div
                   style={{
                     padding: "10px 20px",
@@ -333,7 +333,7 @@ export const D24A: React.FC = () => {
             </div>
 
             <div style={{ display: "grid", gridTemplateColumns: "0.95fr 1.15fr", gap: 20, alignItems: "stretch" }}>
-              <VoSyncedReveal triggerMs={1940} sceneStartMs={0} durationFrames={16} curve="expoOut" floatAmp={2}>
+              <VoSyncedReveal triggerMs={2490} sceneStartMs={0} durationFrames={16} curve="expoOut" floatAmp={2}>
                 <div
                   style={{
                     ...tileRose,
@@ -350,8 +350,8 @@ export const D24A: React.FC = () => {
                   <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 17, fontWeight: 900, color: "#B91C1C" }}>
                     <TrendingDown size={20} /> KOREKSI 2026
                   </div>
-                  <div style={{ fontSize: 74, fontWeight: 900, color: "#DC2626", lineHeight: 1 }}>
-                    -{pctVal}%
+                  <div style={{ fontSize: 68, fontWeight: 900, color: "#DC2626", lineHeight: 1 }}>
+                    -{pctVal}%+
                   </div>
                   <div style={{ fontSize: 19, fontWeight: 800, color: "#991B1B" }}>
                     13-Year Low
