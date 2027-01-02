@@ -1,6 +1,10 @@
 ﻿import React from "react";
 import { Composition } from "remotion";
 import { StarterShort } from "./compositions/StarterShort";
+import { B2_Dupoin08, B2_DUPOIN_08_TOTAL_FRAMES } from "./episodes/B2_Dupoin08";
+import { B2_Dupoin07, B2_DUPOIN_07_TOTAL_FRAMES } from "./episodes/B2_Dupoin07";
+import { B2_Dupoin06, B2_DUPOIN_06_TOTAL_FRAMES } from "./episodes/B2_Dupoin06";
+import { B2_Dupoin05, B2_DUPOIN_05_TOTAL_FRAMES } from "./episodes/B2_Dupoin05";
 import { B2_Dupoin04, B2_DUPOIN_04_TOTAL_FRAMES } from "./episodes/B2_Dupoin04";
 import { B2_Dupoin03, B2_DUPOIN_03_TOTAL_FRAMES } from "./episodes/B2_Dupoin03";
 import { B2_Dupoin02, B2_DUPOIN_02_TOTAL_FRAMES } from "./episodes/B2_Dupoin02";
@@ -48,6 +52,38 @@ import { Dupoin_1, DUPOIN_1_TOTAL_FRAMES } from "./episodes/Dupoin_1";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="B2-Dupoin08"
+        component={B2_Dupoin08}
+        durationInFrames={B2_DUPOIN_08_TOTAL_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="B2-Dupoin07"
+        component={B2_Dupoin07}
+        durationInFrames={B2_DUPOIN_07_TOTAL_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="B2-Dupoin06"
+        component={B2_Dupoin06}
+        durationInFrames={B2_DUPOIN_06_TOTAL_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="B2-Dupoin05"
+        component={B2_Dupoin05}
+        durationInFrames={B2_DUPOIN_05_TOTAL_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="B2-Dupoin04"
         component={B2_Dupoin04}
